@@ -1,0 +1,1510 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Road to Juniper</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<meta name="theme-color" content="#4f3f33">
+<meta name="apple-mobile-web-app-title" content="Road to Juniper">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: one narrow column like a field guide; a title block, then page tabs that swap one page at a time */
+/* one look in every theme: a linen ground, cream cards, umber ink, sage and tan, with its brown header bar */
+:root{
+  --bg:#e9e2da; --paper:#f6f3ec; --ink:#36302a; --ink-2:#6b5f53; --line:#d5cabd;
+  --moss:#5a6a48; --moss-soft:#dfe3d2; --lantern:#7d6548; --lantern-soft:#eadfcd; --warn:#9b3b22;
+  --tan:#b9a590; --bar:#4f3f33; --bar-ink:#d9cfc3; --sage-light:#c3cba9;
+  --linen:#e9e2da; --umber:#36302a;
+  --display:"Averia Serif Libre", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+
+body{overflow-x:clip}
+header.top{padding-block:28px 26px;text-align:center;background:var(--bar);box-shadow:0 0 0 100vmax var(--bar);clip-path:inset(0 -100vmax)}
+header.top .names{color:var(--sage-light)}
+header.top .meta{color:var(--bar-ink)}
+.titlerow{display:flex;align-items:center;justify-content:center;gap:clamp(6px,3vw,20px)}
+.lily{flex:none;width:clamp(30px,7vw,46px);height:auto}
+.lily.flip{transform:scaleX(-1)}
+h1{font-size:clamp(2.3rem, 9vw, 4rem);line-height:1.05;font-weight:700;color:var(--linen)}
+.band{height:110px;margin-top:48px;width:100vw;margin-left:calc(50% - 50vw);background:#2f3020 url("site-footer.webp") center/auto 100% repeat-x}
+.names{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);font-weight:700;margin-top:14px}
+.meta{margin:10px auto 0;max-width:40ch;color:var(--ink-2);font-size:.95rem;text-wrap:balance}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-block:1px solid var(--line);
+  display:flex;justify-content:center;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.tabs button{flex:none;font:inherit;font-size:.92rem;color:var(--ink);background:none;cursor:pointer;
+  padding:6px 14px;border-radius:999px;border:1px solid transparent}
+nav.tabs button:hover{border-color:var(--line)}
+nav.tabs button:focus-visible{outline:2px solid var(--moss);outline-offset:1px}
+nav.tabs button[aria-selected="true"]{background:var(--tan);color:var(--umber);font-weight:700}
+@media (max-width:520px){nav.tabs{justify-content:flex-start}}
+
+.page{padding-top:28px}
+.page>h2{font-size:2.1rem;margin-bottom:4px}
+.part{margin-top:34px}
+.part:first-of-type{margin-top:8px}
+.part>h3{font-size:1.6rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.part>h3 small{font-family:var(--body);font-size:.85rem;color:var(--ink-2)}
+.lede{color:var(--ink-2);margin:6px 0 14px;max-width:62ch}
+
+.subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.subtabs button{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;border-left:1px solid var(--line);padding:10px 6px;cursor:pointer;line-height:1.2}
+.subtabs button:first-child{border-left:0}
+.subtabs button small{display:block;font-weight:400;font-size:.78rem;color:var(--ink-2)}
+.subtabs button[aria-selected="true"]{background:var(--moss-soft);color:var(--moss)}
+.subtabs button[aria-selected="true"] small{color:var(--moss)}
+.subtabs button:focus-visible{outline:2px solid var(--moss);outline-offset:-2px}
+a.ref{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;padding:0 .3em;margin-left:2px;border-radius:999px;
+  background:var(--lantern-soft);color:var(--lantern);font-size:.75em;font-weight:700;text-decoration:none;vertical-align:.15em}
+a.ref:hover,a.ref:focus-visible{background:var(--tan);color:var(--umber);outline:none}
+.set{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;scroll-margin-top:64px}
+.set:target{border-color:var(--lantern)}
+.set header{display:flex;gap:12px;align-items:flex-start}
+.set .num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--tan);color:var(--umber);font-weight:700}
+.site-art{display:block;margin-top:12px;background:var(--linen);border:1px solid var(--line);border-radius:10px;padding:16px 18px 12px;text-decoration:none;color:var(--umber);text-align:center}
+.site-art img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.site-art span{display:block;margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.25rem}
+.site-art:hover span,.site-art:focus-visible span{text-decoration:underline}
+.site-art:focus-visible{outline:2px solid var(--lantern);outline-offset:2px}
+.set h3{font-size:1.4rem;line-height:1.2}
+.set .when{margin:2px 0 0;font-size:.88rem;color:var(--ink-2)}
+ul.items{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 16px}
+ul.items li{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.95rem;min-width:0}
+ul.items .q{flex:none;width:2.2em;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--moss)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--moss);background:var(--moss-soft);border-radius:4px;padding:1px 6px;margin-left:4px}
+.set.note{border-style:dashed}
+ul.links{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+ul.links a{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--lantern);text-decoration:none;font-weight:700}
+ul.links a:hover,ul.links a:focus-visible{border-color:var(--lantern);outline:none}
+ul.links a.music{display:inline-flex;align-items:center;gap:8px;background:var(--paper)}
+ul.links a.music small{font-weight:400;color:var(--ink-2);font-size:.8rem}
+ul.links a.music .mi{flex:none}
+.sub-label{margin:12px 0 -6px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);font-weight:700}
+.how{margin:12px 0 0;font-size:.95rem;max-width:68ch}
+.subtabs.two{grid-template-columns:repeat(2,1fr);margin-bottom:6px}
+.set .num.ready{width:auto;min-width:2rem;height:auto;padding:4px 10px;border-radius:999px;font-size:.85rem;white-space:nowrap}
+.setrow{min-width:0}
+.setrow ul.items{margin-top:6px}
+.boxfacts{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:10px 0 0;font-size:.95rem}
+.boxfacts dt{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);font-weight:700;padding-top:3px}
+.boxfacts dd{margin:0;min-width:0}
+ol.rail > li.cue > .cuebox{border:1.5px dashed var(--tan);border-radius:8px;padding:8px 12px;background:var(--paper);min-width:0}
+ol.rail > li.cue::before{border-style:dashed;border-color:var(--lantern);top:20px}
+ol.rail > li.cue time{color:var(--lantern);padding-top:9px}
+.boxlink{margin:6px 0 0;font-size:.92rem;color:var(--ink-2)}
+.day ol.rail > li{row-gap:2px}
+ul.subtasks{margin:2px 0 0;padding-left:18px;display:grid;gap:3px;font-size:.95rem}
+ul.subtasks ul,ul.subtasks ol{margin:3px 0 0;padding-left:18px;display:grid;gap:3px}
+ol.rail > li.divider{display:block;padding:14px 0;margin-left:-10px}
+ol.rail > li.divider::before{display:none}
+ol.rail > li.divider span{display:block;border-top:2px dotted var(--lantern);padding-top:8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--lantern)}
+.lodgemap .pin{cursor:pointer;font:inherit;font-size:.72rem;font-weight:700;transition:transform .15s ease,background .15s ease}
+.lodgemap .pin:hover,.lodgemap .pin:focus-visible{transform:translate(-50%,-100%) scale(1.08);outline:none;background:var(--tan);color:var(--umber)}
+.lodgemap .pin[aria-pressed="true"]{background:var(--lantern);color:var(--paper);border-color:var(--lantern);z-index:3}
+.lodgemap .pin[aria-pressed="true"]::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid var(--lantern);opacity:.6;animation:pinring 1.6s ease-out infinite}
+@keyframes pinring{from{transform:scale(.85);opacity:.7}to{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lodgemap .pin[aria-pressed="true"]::after{animation:none}}
+.mpop{position:absolute;z-index:4;width:min(240px,70%);background:var(--paper);border:1.5px solid var(--lantern);border-radius:10px;padding:10px 12px;box-shadow:0 6px 18px rgba(54,48,42,.25);font-size:.85rem;transform:translateX(-50%);left:50%;max-height:calc(100% - 8px);overflow:auto}
+.mpop b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}
+.mpop .row{display:flex;gap:8px;padding:2px 0;border-top:1px dashed var(--line)}
+.mpop .row:first-of-type{border-top:0}
+.mpop .row span:first-child{flex:none;width:4.8em;color:var(--ink-2)}
+.cabin{cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.cabin:hover{border-color:var(--tan)}
+.cabin:focus-visible{outline:2px solid var(--lantern);outline-offset:2px}
+.cabin.on{border-color:var(--lantern);box-shadow:0 0 0 2px var(--lantern-soft)}
+.who.hit{background:var(--lantern-soft);color:var(--umber);border-radius:4px;padding:0 3px;font-weight:700}
+.mbox{position:absolute;z-index:2;border:3px solid var(--lantern);border-radius:8px;box-shadow:0 0 0 3px rgba(246,243,236,.7),0 0 18px rgba(125,101,72,.6);opacity:0;transform:scale(.9);transition:opacity .15s ease,transform .15s ease;pointer-events:none}
+.mbox.show{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.mbox{transition:none}}
+.who{border-radius:4px;padding:0 2px;transition:background .12s ease}
+@media (min-width:760px){.lodgemap{width:fit-content;max-width:100%;margin:0 auto}.lodgemap img{width:auto;max-width:100%;max-height:calc(100vh - 90px)}}
+.setupmap .spin{min-width:2rem;height:2rem;display:grid;place-items:center;padding:0 8px;border-radius:999px;font:inherit;font-size:.85rem;font-weight:700;
+  background:var(--tan);color:var(--umber);border:2px solid var(--paper);cursor:pointer;box-shadow:0 2px 6px rgba(54,48,42,.35);transition:transform .15s ease}
+.setupmap .spin:hover,.setupmap .spin:focus-visible{transform:translate(-50%,-100%) scale(1.12);outline:none}
+.setupmap .spin[aria-pressed="true"]{background:var(--lantern);color:var(--paper);z-index:3}
+.spop ul{margin:2px 0 0;padding-left:16px;display:grid;gap:2px}
+.spop .spop-box{margin:6px 0 0;font-weight:700}
+.spop .spop-box a{color:var(--lantern)}
+.setupmap .sdot{position:absolute;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--paper);background:var(--moss);box-shadow:0 1px 4px rgba(54,48,42,.4);cursor:pointer;padding:0}
+.setupmap .sdot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--paper);opacity:.8;animation:pinring 2s ease-out infinite}
+.setupmap .sdot:hover,.setupmap .sdot:focus-visible,.setupmap .sdot[aria-pressed="true"]{background:var(--lantern);outline:none}
+@media (prefers-reduced-motion:reduce){.setupmap .sdot::after{animation:none}}
+.setupmap .rooflabel{position:absolute;z-index:1;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:clamp(.7rem,1.6vw,1rem);color:var(--umber);background:rgba(246,243,236,.82);padding:2px 10px;border-radius:999px;box-shadow:0 1px 4px rgba(54,48,42,.3)}
+.day{margin-top:26px}
+.day h3{font-size:1.45rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.day h3 small{font-family:var(--body);font-size:.85rem;color:var(--ink-2)}
+ol.rail{list-style:none;margin:12px 0 0 8px;padding:0;border-left:2px solid var(--moss-soft)}
+ol.rail > li{position:relative;display:grid;grid-template-columns:112px 1fr;gap:12px;padding:8px 0 8px 16px}
+ol.rail > li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--moss)}
+ol.rail time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--moss);font-size:.92rem;padding-top:1px}
+ol.rail p{margin:0;min-width:0}
+ol.rail > li>*:not(time){grid-column:2}
+@media (max-width:480px){ol.rail > li>*:not(time){grid-column:1}}
+ol.rail .where{display:block;font-size:.88rem;color:var(--ink-2)}
+@media (max-width:480px){ol.rail > li{grid-template-columns:1fr;gap:0}}
+dl.order{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:8px 0 0;font-size:.92rem}
+dl.order dt{color:var(--moss);font-weight:700}
+dl.order dd{margin:0;min-width:0}
+dl.order ol{margin:0;padding-left:18px}
+dl.order dt,dl.order dd{padding-top:7px;border-top:1px dashed var(--line)}
+dl.order dt:first-of-type,dl.order dt:first-of-type+dd{border-top:0;padding-top:0}
+dl.order .cl{margin-bottom:3px}
+dl.order .cl.t{display:grid;grid-template-columns:4.8em 1fr;gap:8px}
+dl.order a{color:var(--lantern);font-weight:700}
+dl.order dt small{display:block;font-weight:400;font-size:.82rem;color:var(--ink-2)}
+dl.order .tg{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:700;padding-top:3px}
+@media (max-width:480px){dl.order dd{border-top:0;padding-top:0}}
+@media (max-width:480px){dl.order{grid-template-columns:1fr;gap:0}dl.order dd{margin-bottom:6px}}
+.callout{background:var(--lantern-soft);border-radius:10px;padding:12px 16px;margin-top:16px}
+.callout b{color:var(--lantern)}
+
+.boxbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.boxbar .count{font-size:.92rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.boxbar button{font:inherit;font-size:.9rem;font-weight:700;color:var(--lantern);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+.boxbar button:hover,.boxbar button:focus-visible{border-color:var(--lantern);outline:none}
+.boxbar button.sure{background:var(--warn);border-color:var(--warn);color:var(--paper)}
+.set[id^="box-"] ul.items li{cursor:pointer;-webkit-user-select:none;user-select:none;min-height:2rem;align-items:flex-start}
+.set[id^="box-"] ul.items li::before{content:"";flex:none;width:1.05rem;height:1.05rem;margin-top:.22rem;border:2px solid var(--moss);border-radius:4px;background:var(--paper);display:grid;place-items:center;font-size:.8rem;line-height:1;color:var(--paper)}
+.set[id^="box-"] ul.items li:hover::before{background:var(--moss-soft)}
+.set[id^="box-"] ul.items li:focus-visible{outline:2px solid var(--moss);outline-offset:2px;border-radius:4px}
+.set[id^="box-"] ul.items li.done{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--tan)}
+.set[id^="box-"] ul.items li.done::before{content:"\2713";background:var(--moss);color:var(--paper)}
+.set[id^="box-"] ul.items li.done .q,.set[id^="box-"] ul.items li.done .tag{opacity:.6}
+.set.alldone{opacity:.5;border-style:dashed}
+.set.alldone h3{text-decoration:line-through;text-decoration-color:var(--tan)}
+.set.alldone .num{background:var(--moss);color:var(--paper)}
+.set.alldone .num::after{content:"\2713"}
+.set.alldone .num{font-size:0}
+.set.alldone .num::after{font-size:1rem}
+a.vlink{color:inherit;text-decoration:underline dotted var(--lantern);text-underline-offset:3px}
+a.vlink:hover,a.vlink:focus-visible{color:var(--lantern);outline:none}
+.vendor{scroll-margin-top:64px}
+.vendor:target{border-color:var(--lantern);box-shadow:0 0 0 2px var(--lantern-soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
+.tile b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;color:var(--moss)}
+.tile span{display:block;font-weight:700;font-size:.9rem}
+.tile small{display:block;font-size:.8rem;color:var(--ink-2)}
+.guestcard ul.vcontact span:last-child a{color:var(--lantern);font-weight:700}
+.guestcard .role{color:var(--moss)}
+.guestcard.nogo{background:#f4e1db;border-color:#d9a99b}
+.guestcard.nogo .vhead span{color:var(--warn)}
+.nogo-photo{display:block;width:120px;height:120px;object-fit:cover;border-radius:8px;margin-top:10px;border:1px solid #d9a99b}
+.nogo-note{margin:10px 0 0;font-size:.93rem}
+.nogo-note b{color:var(--warn)}
+#guestfind{font:inherit;display:block;flex:1 1 100%;width:100%;max-width:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+#guestfind:focus-visible{outline:2px solid var(--moss);outline-offset:1px}
+ol.rail > li.now{background:var(--moss-soft);border-radius:10px}
+ol.rail > li.now::before{background:var(--moss)}
+ol.rail > li.now time::after,ol.rail > li.next time::after{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:0 6px;width:max-content;margin-top:2px}
+ol.rail > li.now time::after{content:"Now";background:var(--moss);color:var(--paper)}
+ol.rail > li.next time::after{content:"Next";background:var(--lantern-soft);color:var(--lantern)}
+li.cue ul.subtasks{list-style:none;padding-left:0}
+li.cue ul.subtasks > li,li.cue .cl{position:relative;padding-left:1.7rem;min-height:1.6rem;cursor:pointer;-webkit-user-select:none;user-select:none}
+li.cue ul.subtasks > li::before,li.cue .cl::before{content:"";position:absolute;left:0;top:.22rem;width:1.05rem;height:1.05rem;border:2px solid var(--moss);border-radius:4px;background:var(--paper);display:grid;place-items:center;font-size:.8rem;line-height:1;color:var(--paper)}
+li.cue ul.subtasks > li:hover::before,li.cue .cl:hover::before{background:var(--moss-soft)}
+li.cue ul.subtasks > li:focus-visible,li.cue .cl:focus-visible{outline:2px solid var(--moss);outline-offset:2px;border-radius:4px}
+li.cue ul.subtasks > li.done,li.cue .cl.done{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--tan)}
+li.cue ul.subtasks > li.done::before,li.cue .cl.done::before{content:"\2713";background:var(--moss)}
+li.cue.alldone .cuebox{opacity:.5;border-style:solid}
+li.cue.alldone .cuebox > p > b{text-decoration:line-through;text-decoration-color:var(--tan)}
+.printbtn{font:inherit;font-size:.85rem;font-weight:700;color:var(--lantern);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.printbtn:hover,.printbtn:focus-visible{border-color:var(--lantern);outline:none}
+header.top .printbtn{margin-top:12px;background:transparent;color:var(--sage-light);border-color:var(--tan)}
+header.top .printbtn:hover,header.top .printbtn:focus-visible{border-color:var(--sage-light)}
+/* box steps, photos, to confirm lines, and the photo viewer */
+ol.steps{margin:12px 0 0;padding-left:1.4em;font-size:.95rem;max-width:68ch}
+ol.steps > li{margin:0 0 6px;padding-left:2px}
+ol.steps ul{margin:4px 0 0;padding-left:1.1em}
+.confirm{margin:10px 0 0;font-size:.92rem;max-width:68ch;padding:6px 10px;border-left:3px solid var(--lantern);background:var(--linen);border-radius:0 6px 6px 0}
+.confirm b{color:var(--lantern)}
+.shots{display:flex;gap:10px;overflow-x:auto;margin:12px 0 0;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.shots a{flex:none;display:block;text-decoration:none;color:var(--ink-2);font-size:.78rem;line-height:1.25}
+.shots img{display:block;height:140px;width:auto;max-width:min(300px,78vw);object-fit:contain;border-radius:8px;border:1px solid var(--line);background:var(--linen)}
+.shots span{display:block;margin-top:4px;max-width:200px}
+.shots a:focus-visible img{outline:2px solid var(--lantern);outline-offset:2px}
+.boxgroup{margin:26px 0 0;font-size:1.15rem;color:var(--moss)}
+.boxgroup small{font-size:.8rem;color:var(--ink-2);font-weight:400}
+.set h3 small{font-size:.8rem;color:var(--ink-2);font-weight:400}
+.set h3 small.fragile{color:var(--lantern);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem}
+a.ref.word{font-size:.72rem;padding:0 .5em;letter-spacing:.02em}
+dialog.lb{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(20,14,8,.86)}
+dialog.lb img{display:block;max-width:96vw;max-height:84vh;width:auto;height:auto;border-radius:10px;margin:0 auto}
+dialog.lb p{margin:8px 0 0;color:#fff;text-align:center;font-size:.95rem}
+dialog.lb button{position:absolute;top:-14px;right:-6px;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.3rem;line-height:1;cursor:pointer}
+@media print{
+  .shots{overflow:visible;flex-wrap:wrap;gap:6px}
+  .shots img{height:90px;max-width:160px}
+  dialog.lb{display:none!important}
+  .confirm{background:none}
+  body{background:#fff}
+  nav.tabs,.subtabs,.printbtn,.boxbar,.band,footer,header.top .mono{display:none!important}
+  header.top{background:none;box-shadow:none;clip-path:none;padding-block:0 12px}
+  header.top h1,header.top .names,header.top .meta{color:#000}
+  .lily{display:none}
+  .page{break-before:page;padding-top:0}
+  header.top + nav + .page{break-before:auto}
+  .day{break-before:page}
+  #friday{break-before:auto}
+  .map,figure,.vendor,.set,.party{break-inside:avoid}
+  .mpop,.mbox,.sdot{display:none!important}
+  ol.rail > li{break-inside:avoid}
+  ol.rail > li.now,ol.rail > li.next{background:none}
+  ol.rail > li.now time::after,ol.rail > li.next time::after{display:none}
+}
+figure{margin:12px 0 0}
+.map{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--paper);color:var(--ink);font-size:.72rem;font-weight:700;
+  padding:3px 8px;border-radius:999px;border:1.5px solid var(--moss);white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+figcaption{font-size:.85rem;color:var(--ink-2);margin-top:6px}
+.lodge{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:760px){.lodge{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}.lodge figure{position:sticky;top:64px;margin-top:0}}
+.cabins{display:grid;gap:12px;min-width:0}
+.cabin{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.cabin h4{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:0}
+.cabin h4 small{font-family:var(--body);font-size:.8rem;color:var(--ink-2);margin-left:6px}
+.bed{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.bed:first-of-type{border-top:0}
+.bed .t{color:var(--ink-2);font-size:.85rem}
+.bed .free{color:var(--ink-2);font-style:italic}
+.floor{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);font-weight:700;margin-top:8px}
+
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+td.w{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--moss);font-weight:700}
+ul.rules{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+ul.rules li{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px}
+ul.rules b{color:var(--warn)}
+.vendors{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.vendor{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.vhead b{display:block;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.2}
+.vhead span{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--moss);font-weight:700}
+ul.vcontact{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+ul.vcontact li{display:grid;grid-template-columns:7.5em 1fr;gap:8px;font-size:.93rem}
+ul.vcontact .k{color:var(--ink-2)}
+ul.vcontact span{min-width:0;overflow-wrap:anywhere;user-select:text}
+ul.vcontact a{color:var(--lantern);font-weight:700}
+.vnote{margin:8px 0 0;font-size:.88rem;color:var(--ink-2)}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.person b{display:block}
+.person span{font-size:.88rem;color:var(--ink-2)}
+footer{margin-top:44px;font-size:.82rem;color:var(--ink-2);text-align:center}
+/* phone first: five tabs always fit, a shorter header, bigger tap areas, no tiny text */
+.tag,.sub-label,.tg,.boxfacts dt{font-size:.78rem}
+ol.rail > li.now time::after,ol.rail > li.next time::after{font-size:.74rem}
+button,a,[role="checkbox"],[role="tab"]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(125,101,72,.18)}
+@media (max-width:520px){
+  nav.tabs{gap:0;padding-inline:0}
+  nav.tabs button{flex:1 1 auto;padding:7px 4px;font-size:.78rem;white-space:nowrap}
+  header.top{padding-block:14px 14px}
+  .titlerow{gap:6px}
+  .lily{width:clamp(26px,7vw,40px)}
+  h1{font-size:clamp(2rem,9.5vw,2.6rem)}
+  header.top .names{margin-top:8px;font-size:.74rem}
+  header.top .meta{margin-top:6px;font-size:.86rem;line-height:1.4}
+  header.top .printbtn{margin-top:8px;padding:5px 16px}
+  .page{padding-top:16px}
+  .subtabs button{padding:9px 4px}
+  .day{margin-top:18px}
+}
+@media (pointer:coarse){
+  .set[id^="box-"] ul.items li{min-height:2.75rem;padding-block:.6rem}
+  .set[id^="box-"] ul.items li::before{margin-top:.2rem}
+  li.cue ul.subtasks > li,li.cue .cl{min-height:2.5rem;padding-block:.4rem}
+  li.cue ul.subtasks > li::before,li.cue .cl::before{top:.6rem}
+  a.ref{position:relative}
+  a.ref::after{content:"";position:absolute;inset:-10px}
+  .setupmap .sdot{width:26px;height:26px;margin:-13px 0 0 -13px}
+  .lodgemap .pin,.setupmap .spin{padding-block:7px}
+  nav.tabs button,.boxbar button,.printbtn,ul.links a{min-height:2.6rem}
+  .guest,.cabin{min-height:2.75rem}
+}
+/* XP Timeline: one row per half hour; a cell with a task is filled, an empty one stays plain */
+#timeline .subtabs{margin-bottom:12px}
+table.xpt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.35;background:var(--paper);border:1px solid var(--line)}
+.xpt col.ct{width:58px}
+.xpt th,.xpt td{padding:8px;border:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:break-word}
+.xpt thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--moss);font-weight:700;background:var(--moss-soft)}
+.xpt tbody th{font-size:11px;font-weight:700;color:var(--moss);font-variant-numeric:tabular-nums;white-space:nowrap;text-transform:none;letter-spacing:0}
+.xpt tr.loose th{white-space:normal;font-size:10px;line-height:1.2}
+.xpt tr.empty th{font-weight:400;color:var(--ink-2)}
+.xpt tr.empty th,.xpt tr.empty td{padding-block:4px;font-size:10px}
+.xpt td.has{background:#eef0e4}
+.xpt td.has.two,.xpt td.has.all{background:var(--moss-soft)}
+.xi + .xi{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.xi time{display:block;font-size:11px;font-weight:700;color:var(--lantern)}
+.xi b{display:block;font-size:13px;line-height:1.25}
+.xi .xw{display:block;font-size:11.5px;color:var(--ink-2)}
+.xi ul{margin:3px 0 0;padding-left:13px;display:grid;gap:2px;font-size:12px}
+@media (max-width:520px){
+  table.xpt{font-size:12px}
+  .xpt col.ct{width:44px}
+  .xpt th,.xpt td{padding:6px 4px}
+  .xpt tbody th{font-size:9.5px}
+  .xpt tr.loose th,.xpt tr.empty th{font-size:9px}
+  .xi b{font-size:12px}
+  .xi .xw,.xi time{font-size:10px}
+  .xi ul{padding-left:11px;font-size:11px}
+}
+.xi.xcue ul{list-style:none;padding-left:0}
+.xi.xcue ul > li{position:relative;padding-left:1.45rem;min-height:1.3rem;cursor:pointer;-webkit-user-select:none;user-select:none}
+.xi.xcue ul > li::before{content:"";position:absolute;left:0;top:.08rem;width:.95rem;height:.95rem;border:2px solid var(--moss);border-radius:4px;background:var(--paper);display:grid;place-items:center;font-size:.7rem;line-height:1;color:var(--paper)}
+.xi.xcue ul > li.done{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--tan)}
+.xi.xcue ul > li.done::before{content:"\2713";background:var(--moss)}
+.xi.xcue ul > li:focus-visible{outline:2px solid var(--moss);outline-offset:2px;border-radius:4px}
+.xi.xcue.alldone > b{text-decoration:line-through;text-decoration-color:var(--tan)}
+.xi.xcue.alldone{opacity:.6}
+.xpt tr.now th,.xpt tr.next th{position:relative}
+.xpt tr.now th{background:var(--moss);color:var(--paper)}
+.xpt tr.now th::after,.xpt tr.next th::after{display:block;margin-top:3px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:0 4px;width:max-content}
+.xpt tr.now th::after{content:"Now";background:var(--paper);color:var(--moss)}
+.xpt tr.next th::after{content:"Next";background:var(--lantern-soft);color:var(--lantern)}
+.xpt tr.now td{box-shadow:inset 0 2px 0 var(--moss)}
+#saturday .boxbar{margin-bottom:8px}
+/* Costs: private money, so it never goes into Save as PDF */
+@media print{#costs{display:none!important}}
+.signout{margin-top:10px}
+.signout button{font:inherit;font-size:.82rem;min-height:2.6rem;padding:0 14px;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.xp .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--moss)}
+.xp .skel{border:1px dashed var(--line);border-radius:10px;padding:20px;color:var(--ink-2);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.xp .errbar{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;background:var(--paper);color:var(--ink-2)}
+.xp .btots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.xp .btot{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;text-align:left;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.xp button.btot{cursor:pointer}
+.xp .btot span{display:block;font-size:.78rem;letter-spacing:.03em;color:var(--ink-2)}
+.xp .btot b{display:block;font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp .btot.due b{color:var(--warn)}
+.xp .btot.in b{color:var(--moss)}
+.xp .btot[aria-pressed="true"]{background:var(--moss-soft);border-color:var(--moss);box-shadow:inset 0 0 0 1px var(--moss)}
+.xp .btot.net{background:none;border-style:dashed}
+@media (max-width:560px){.xp .btots{grid-template-columns:repeat(2,minmax(0,1fr))}.xp .btot{padding:8px 10px}.xp .btot.net{grid-column:1 / -1}}
+.xp .bbar{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+.xp .bbar input,.xp .bbar select{height:44px;border:1px solid var(--line);border-radius:10px;background-color:var(--paper);color:var(--ink);font:inherit;font-size:1rem;-webkit-appearance:none;appearance:none}
+.xp .bbar input{width:100%;padding:0 12px}
+.xp .bbar input::placeholder{color:var(--ink-2)}
+.xp .picks{display:flex;gap:8px}
+.xp .picks select{flex:1;min-width:0;padding:0 34px 0 12px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:right 17px center,right 11px center;background-size:6px 6px;background-repeat:no-repeat}
+.xp .picks #w-sort{flex:1}
+.xp .bbar input:focus-visible,.xp .bbar select:focus-visible,.xp button.btot:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.xp #w-txlist{margin-top:6px}
+.xp .bmonth{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 2px 6px;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.xp .bmonth b{letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xp .bgroup{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.xp .brow{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-top:1px solid var(--line)}
+.xp .brow:first-child{border-top:0}
+.xp .bmain{flex:1;min-width:0}
+.xp .bnm{font-weight:700;overflow-wrap:anywhere;line-height:1.3}
+.xp .bsub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;font-size:.82rem;color:var(--ink-2)}
+.xp .bsub .bwhen{overflow-wrap:anywhere}
+.xp .bamt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.xp .bamt.in{color:var(--moss)}
+.xp .tcard{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+.xp .tcap{margin:0 0 12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.xp .tcard .bbar{margin:0}
+.xp .tcard .bbar input,.xp .tcard .bbar select{background-color:rgba(54,48,42,.045)}
+.xp .tcaprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.xp .tback{border:0;background:none;padding:4px 0;font:inherit;font-size:.85rem;font-weight:700;color:var(--moss);cursor:pointer}
+.xp .tdiv{height:1px;background:var(--line);margin:18px -16px 16px}
+.xp #w-bars{display:flex;flex-direction:column;gap:2px}
+.xp .tbar{display:grid;grid-template-columns:minmax(0,8.5rem) 1fr auto;align-items:center;gap:12px;width:100%;min-height:40px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xp .tbn{font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp .tbar.on .tbn{color:var(--ink)}
+.xp .tbt{height:8px;border-radius:4px;background:rgba(54,48,42,.07);overflow:hidden}
+.xp .tbt i{display:block;height:100%;border-radius:4px;background:var(--warn)}
+.xp .tbar.in .tbt i{background:var(--moss)}
+.xp .tbar b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.xp .tbar.in b{color:var(--moss)}
+.xp .tbar:focus-visible{outline:2px solid var(--moss);outline-offset:2px;border-radius:6px}
+.xp .tsep{border-top:1px dashed var(--line);margin:8px 0}
+.xp .txbtn{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;margin-top:16px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:rgba(54,48,42,.045);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xp .txbtn:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.xp .txchev{width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.xp .txbtn[aria-expanded="true"] .txchev{transform:translateY(2px) rotate(-135deg)}
+.xp .tcard #w-txlist{margin-top:12px}
+.xp .brow.bpar{cursor:pointer;user-select:none}
+.xp #w-txlist .bgroup > .brow:not(.bpar) .bmain{padding-left:26px}
+.xp .bmonth.bcat > span{display:flex;align-items:center;gap:8px}
+.xp .bmonth.bcat i{font-style:normal;font-weight:400;letter-spacing:0}
+.xp .bmonth.bcat.open .bcar{transform:rotate(90deg)}
+.xp .bcar{flex:none;width:14px;color:var(--ink-2);font-size:.7rem;transition:transform .15s}
+.xp .brow.bpar.open .bcar{transform:rotate(90deg)}
+.xp .bkids{background:var(--bg,transparent);border-top:1px solid var(--line)}
+.xp .bkids .brow{min-height:50px;padding-left:40px}
+.xp .bkids .brow:first-child{border-top:0}
+.xp .bkids .bnm{font-weight:600}
+.xp .btag{flex:none;padding:1px 7px;border-radius:9px;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--lantern);background:var(--lantern-soft)}
+.xp .btag.late{color:var(--warn);background:#f1d9d0}
+.xp .btag.quiet{background:none;color:var(--ink-2);border:1px solid var(--line)}
+.xp .bnone{padding:32px 4px;text-align:center;color:var(--ink-2)}
+.xp .vendorlist{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.xp .vendorlist.totals{margin-top:12px}
+.xp .vrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 15px;border-top:1px solid var(--line)}
+.xp .vrow:first-child{border-top:none}
+.xp .vrow .vn{font-weight:700}
+.xp .vrow .vr{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.xp .gamt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xp .lamt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.xp .gamt.good{color:var(--moss)}
+.xp .gamt.warn{color:var(--warn)}
+@media (pointer:coarse){.xi.xcue ul > li{min-height:2.2rem;padding-block:.35rem}.xi.xcue ul > li::before{top:.4rem}}
+@media print{.xpt td.has{background:none}.xpt tr.now th,.xpt tr.next th{background:none;color:inherit}.xpt tr.now th::after,.xpt tr.next th::after{display:none}}
+.xi b.xopen{display:inline;font-size:inherit;color:var(--lantern)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="titlerow">
+    <img class="lily" src="site-lily.webp" alt="" width="194" height="327">
+    <h1>Road to Juniper</h1>
+    <img class="lily flip" src="site-lily.webp" alt="" width="194" height="327">
+  </div>
+  <div class="names">Maya &amp; Theo</div>
+  <p class="meta">September 18&ndash;20, 2026 &middot; Juniper Lodge, 1200 Juniper Hollow Road, Cedar Hollow, Colorado</p>
+  <button type="button" class="printbtn" id="printall" title="Opens your print dialog. Choose Save as PDF to keep an offline copy of every tab.">Save as PDF</button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Pages">
+  <button type="button" role="tab" id="tab-costs" aria-controls="costs" aria-selected="true">Costs</button>
+  <button type="button" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false">Timeline</button>
+  <button type="button" role="tab" id="tab-maps" aria-controls="maps" aria-selected="false">Maps</button>
+  <button type="button" role="tab" id="tab-boxes" aria-controls="boxes" aria-selected="false">Boxes</button>
+  <button type="button" role="tab" id="tab-guests" aria-controls="guests" aria-selected="false">Guests</button>
+  <button type="button" role="tab" id="tab-vendors" aria-controls="vendors" aria-selected="false">Vendors</button>
+</nav>
+
+<section class="page" id="timeline" role="tabpanel" aria-labelledby="tab-timeline">
+  <div class="subtabs" role="tablist" aria-label="Days">
+    <button type="button" role="tab" id="tab-friday" aria-controls="friday" aria-selected="true">Friday <small>Sep 18</small></button>
+    <button type="button" role="tab" id="tab-saturday" aria-controls="saturday" aria-selected="false">Saturday <small>Sep 19</small></button>
+    <button type="button" role="tab" id="tab-sunday" aria-controls="sunday" aria-selected="false">Sunday <small>Sep 20</small></button>
+  </div>
+  <div class="day xpday" id="friday" role="tabpanel" aria-labelledby="tab-friday">
+    <table class="xpt"><colgroup><col class="ct"><col><col><col></colgroup><thead><tr><th scope="col">Time</th><th scope="col">Maya</th><th scope="col">Theo</th><th scope="col">Brooke</th></tr></thead><tbody><tr class="loose"><th scope="row"><time>Before arriving</time></th><td colspan="2" class="has two"><div class="xi"><b>Deliveries and pickups</b><ul><li>Rental drop-off: shade tent and chairs (<a class="vlink" href="#vendor-rentals">Meadowlark Event Rentals</a>)</li><li>Pick up the welcome dinner (<a class="vlink" href="#vendor-dinner">Poppy Lane Pizza</a>), the cake (<a class="vlink" href="#vendor-cake">Fernhill Bakery</a>) and the sweets (<a class="vlink" href="#vendor-desserts">Sugarline Desserts</a>)</li></ul></div></td><td></td></tr><tr data-min="1020"><th scope="row"><time>5:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Check-in time</b></div><div class="xi"><time>~5:15pm</time><b>Set up</b><ul><li>Welcome baskets in every cabin (<a class="vlink" href="#box-2">Box 2</a>)</li><li>Arrival table, cabin list and room tags (<a class="vlink" href="#box-2">Box 2</a>). To confirm: who is bringing the cabin list and room tags</li><li>Wooden arch (<a class="vlink" href="#arch">Wooden Arch</a>)</li><li>Clear the Hearth Room and set the long tables</li><li>Patio tables to the shade tent</li><li>Popcorn at the hilltop fire ring (<a class="vlink" href="#box-2">Box 2</a>)</li></ul></div></td><td></td></tr><tr class="empty" data-min="1050"><th scope="row"><time>5:30pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="1080"><th scope="row"><time>6:00pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="1110"><th scope="row"><time>6:30pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="1140"><th scope="row"><time>7:00pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="1170"><th scope="row"><time>7:30pm</time></th><td></td><td></td><td></td></tr><tr data-min="1200"><th scope="row"><time>8:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Welcome dinner</b><span class="xw">Big House</span><ul><li><a class="vlink" href="#welcome-dinner">Couple's weekend tote</a>, not a numbered box</li></ul></div></td><td></td></tr><tr class="empty" data-min="1230"><th scope="row"><time>8:30pm</time></th><td></td><td></td><td></td></tr><tr data-min="1260"><th scope="row"><time>9:00pm</time></th><td colspan="2" class="has two"><div class="xi"><time>~9:00pm</time><b>Fire ring</b><span class="xw">Hilltop fire ring</span></div></td><td></td></tr><tr class="loose"><th scope="row"><time>Friday night</time></th><td></td><td></td><td class="has"><div class="xi"><b>Iron the table linens (<a class="vlink" href="#box-3">Box 3</a>)</b><ul><li>Iron all linens and the fabric garland</li><li>Hang them at the pressing station</li></ul></div></td></tr><tr class="loose"><th scope="row"><time>Overnight</time></th><td colspan="2" class="has two"><div class="xi"><b>Cake and sweets</b><ul><li>Cake and sweets in the cooler overnight</li></ul></div></td><td></td></tr></tbody></table>
+  </div>
+  <div class="day xpday" id="saturday" role="tabpanel" aria-labelledby="tab-saturday" hidden>
+    <div class="boxbar"><span class="count" id="xpcount" aria-live="polite"></span><button type="button" id="xpreset">Reset all</button></div>
+    <table class="xpt"><colgroup><col class="ct"><col><col><col></colgroup><thead><tr><th scope="col">Time</th><th scope="col">Maya</th><th scope="col">Theo</th><th scope="col">Brooke</th></tr></thead><tbody><tr class="loose"><th scope="row"><time>Time to confirm</time></th><td class="has"><div class="xi"><b>Makeup</b><span class="xw">Pine Hall</span><ul><li><a class="vlink" href="#vendor-makeup">Gia Moreno (Gia)</a></li></ul></div></td><td></td><td></td></tr><tr data-min="450"><th scope="row"><time>7:30am</time></th><td class="has"><div class="xi"><time>7:45am</time><b><a class="vlink" href="#vendor-hair">Tessa</a> arrives and sets up</b><span class="xw">Pine Hall</span></div></td><td></td><td></td></tr><tr data-min="480"><th scope="row"><time>8:00am</time></th><td class="has"><div class="xi"><b>Hair: <a class="vlink" href="#guest-priya">Priya</a></b><span class="xw">Pine Hall</span><ul><li>Until 8:45am</li></ul></div></td><td></td><td></td></tr><tr data-min="510"><th scope="row"><time>8:30am</time></th><td class="has"><div class="xi"><time>8:45am</time><b>Maya's hair</b><span class="xw">Pine Hall</span><ul><li>Until 10:15am</li></ul></div></td><td></td><td></td></tr><tr data-min="540"><th scope="row"><time>9:00am</time></th><td class="has"><div class="xi"><b>Getting ready</b><span class="xw">Pine Hall</span></div></td><td class="has"><div class="xi"><b>Getting ready</b><span class="xw">Creek Cabin 1</span></div></td><td class="has"><div class="xi"><b><a class="vlink" href="#vendor-planner">Thistle Day</a> arrives</b><span class="xw">Pine Hall courtyard</span><ul><li>Confirm venue access</li><li>Check in with the couple</li></ul></div><div class="xi xcue" id="xpc-1"><b><a class="vlink" href="#box-5">Box 5</a>: guest book table</b><span class="xw">In front of Pine Hall</span><ul><li>Farm table with the white linen runner (pressing station), and both <a class="vlink" href="#wreaths">table wreaths</a></li><li>Three framed signs, each item in front of its sign</li><li>Prop basket and string lights; typewriter, loaded, with the card tray</li><li>Guest book journal, bookmarks, pens</li><li>Birdcage for cards beside it; seed packet favors out for guests</li><li>Spare greenery and a jar of wildflowers on one corner</li></ul></div></td></tr><tr data-min="570"><th scope="row"><time>9:30am</time></th><td></td><td></td><td class="has"><div class="xi xcue" id="xpc-2"><b><a class="vlink" href="#box-3">Box 3</a>: porch garland</b><span class="xw">Big House, front porch</span><ul><li>Take the fabric garland from the pressing station</li><li>Hang it with the twine, no nails or staples</li></ul></div></td></tr><tr data-min="600"><th scope="row"><time>10:00am</time></th><td class="has"><div class="xi"><time>10:15am</time><b>Hair: <a class="vlink" href="#guest-clara">Clara</a></b><span class="xw">Pine Hall</span><ul><li>Until 11:00am</li></ul></div></td><td></td><td class="has"><div class="xi xcue" id="xpc-3"><b><a class="vlink" href="#box-6">Box 6</a>: ceremony</b><span class="xw">Behind Pine Hall</span><ul><li>Assemble the <a class="vlink" href="#arch">Wooden Arch</a></li><li>Arrange the chairs</li><li>Reserved ribbons on the first-row chairs; the ring pillow on the officiant's stand</li><li><a class="vlink" href="#aisle-garlands">Aisle lanterns</a> beside every second row</li><li>Lavender bundles tied to the aisle-end chairs</li><li>Basket of dried lavender</li></ul></div></td></tr><tr class="empty" data-min="630"><th scope="row"><time>10:30am</time></th><td></td><td></td><td></td></tr><tr data-min="660"><th scope="row"><time>11:00am</time></th><td></td><td class="has"><div class="xi"><b>Theo's hair</b><span class="xw">Pine Hall</span><ul><li>Until 11:30am</li></ul></div></td><td></td></tr><tr data-min="690"><th scope="row"><time>11:30am</time></th><td class="has"><div class="xi"><b>Photos begin</b><span class="xw">Pine Hall</span><ul><li><a class="vlink" href="#vendor-photo">Wren Callow</a> (Wren Studio Photography) arrives; hand her the detail photo box (<a class="vlink" href="#box-4">Box 4</a>), plus Maya's hair comb, both pairs of shoes, and Theo's cufflinks</li><li>Getting-ready photos</li></ul></div><div class="xi"><b>Maya's mom's hair</b><span class="xw">Pine Hall</span><ul><li>Until 12:00pm, during the getting-ready photos</li></ul></div></td><td class="has"><div class="xi"><b>Photos begin</b><span class="xw">Pine Hall</span><ul><li><a class="vlink" href="#vendor-photo">Wren Callow</a> (Wren Studio Photography) arrives; hand her the detail photo box (<a class="vlink" href="#box-4">Box 4</a>), plus Maya's hair comb, both pairs of shoes, and Theo's cufflinks</li><li>Getting-ready photos</li></ul></div></td><td class="has"><div class="xi xcue" id="xpc-4"><b><a class="vlink" href="#musicians">Musicians</a></b> <span class="xw"><b class="xopen">To confirm:</b> not in a packed box yet</span><span class="xw">Pine Hall courtyard</span><ul><li>Raise the shade umbrella</li><li>Set up the standing fan beside it</li><li>Plug in the extension cord</li></ul></div></td></tr><tr data-min="720"><th scope="row"><time>12:00pm</time></th><td class="has"><div class="xi"><b>Last hair check before <a class="vlink" href="#vendor-hair">Tessa</a> leaves</b><span class="xw">Pine Hall</span><ul><li>Done by 12:30pm</li></ul></div></td><td></td><td></td></tr><tr data-min="750"><th scope="row"><time>12:30pm</time></th><td></td><td></td><td class="has"><div class="xi xcue" id="xpc-5"><b><a class="vlink" href="#box-7">Box 7</a>: cocktail hour</b><span class="xw">Creek meadow, or the Big House if it rains</span><ul><li>Cocktail tables with the navy linens (pressing station)</li><li>Unwrap the amber bud vases carefully</li><li>Amber vases and Juniper's white pitchers with fresh flowers on the standing tables</li><li>Plates stacked by the cheese boards</li><li>Cheese boards and ice go out last</li></ul></div></td></tr><tr data-min="780"><th scope="row"><time>1:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Fully ready</b><ul><li>Both dressed and ready for photos</li><li>Bouquets and boutonnieres handed out</li></ul></div><div class="xi"><b>Videographer arrives</b><span class="xw">Pine Hall</span><ul><li><a class="vlink" href="#vendor-video">Jordan, REEL</a>: until 7:00pm</li></ul></div></td><td></td></tr><tr data-min="810"><th scope="row"><time>1:30pm</time></th><td colspan="2" class="has two"><div class="xi"><b>First look</b><span class="xw">Outside Pine Hall, or on the footbridge</span></div></td><td></td></tr><tr data-min="840"><th scope="row"><time>2:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Wedding party photos</b><ul><li>Maya, Theo, <a class="vlink" href="#guest-priya">Priya</a>, <a class="vlink" href="#guest-clara">Clara</a>, <a class="vlink" href="#guest-theo">Biscuit</a>, <a class="vlink" href="#guest-owen">Owen</a> and <a class="vlink" href="#guest-sam">Sam</a></li></ul></div></td><td class="has"><div class="xi"><b>Sound and music check</b><span class="xw">Pine Hall courtyard</span><ul><li>Test the officiant's mic</li><li>Review processional cues with the duo</li></ul></div><div class="xi"><b>Guitar and flute arrive</b><span class="xw">Pine Hall courtyard</span><ul><li><a class="vlink" href="#vendor-strings">Sofia Marin and Mateo Cruz</a></li></ul></div></td></tr><tr data-min="870"><th scope="row"><time>2:30pm</time></th><td colspan="2" class="has two"><div class="xi"><time>2:50pm</time><b>Processional lineup</b><span class="xw">Inside Pine Hall</span><ul><li>Review <a class="vlink" href="#guest-theo">Biscuit</a>'s walk with Theo and the handoff to <a class="vlink" href="#guest-sam">Sam</a></li></ul></div></td><td class="has"><div class="xi"><b>Guest arrival begins</b><span class="xw">Pine Hall courtyard</span><ul><li>Guests find their seats</li><li>The duo starts playing under the umbrella</li></ul></div><div class="xi"><time>2:50pm</time><b>Processional lineup</b><span class="xw">Inside Pine Hall</span><ul><li>Review <a class="vlink" href="#guest-theo">Biscuit</a>'s walk with Theo and the handoff to <a class="vlink" href="#guest-sam">Sam</a></li></ul></div></td></tr><tr data-min="900"><th scope="row"><time>3:00pm</time></th><td colspan="3" class="has all"><div class="xi"><b>Ceremony</b><span class="xw">Pine Hall courtyard</span><ul><li>Officiant: <a class="vlink" href="#vendor-officiant">Ruth Calder</a></li><li>Processional: Canon in D (Pachelbel); Theo and <a class="vlink" href="#guest-theo">Biscuit</a>, then <a class="vlink" href="#guest-clara">Clara</a> and <a class="vlink" href="#guest-owen">Owen</a>, then <a class="vlink" href="#guest-priya">Priya</a> and <a class="vlink" href="#guest-sam">Sam</a></li><li>Bride: Here Comes the Sun (The Beatles); Maya with <a class="vlink" href="#guest-parents">Rosa and Luis</a></li><li>Recessional: Signed, Sealed, Delivered (Stevie Wonder), on guitar and flute; the officiant tells guests when to throw the lavender</li><li>After: family who were told meet the couple in the meadow; guests head to cocktail hour</li></ul></div></td></tr><tr data-min="930"><th scope="row"><time>3:30pm</time></th><td colspan="2" class="has two"><div class="xi"><time>3:45pm</time><b>Certificate signing</b><span class="xw">Creek Cabin 1</span><ul><li>Officiant and witnesses: <a class="vlink" href="#guest-parents">Diego</a>, <a class="vlink" href="#guest-owen">Owen</a> and <a class="vlink" href="#guest-sam">Sam</a></li><li>The signed certificate goes in its folder in the Big House</li></ul></div><div class="xi"><time>3:50pm</time><b>Family photos</b><span class="xw">Meadow</span></div></td><td class="has"><div class="xi"><b>Cocktail hour</b><span class="xw">Creek meadow, or the Big House if it rains</span><ul><li>Self-serve lemonade and cheese boards</li><li>The duo plays until about 4:30pm</li><li>Take <a class="vlink" href="#vendor-desserts">Sugarline</a>'s sweets out of the cooler</li></ul></div><div class="xi xcue" id="xpc-6"><b><a class="vlink" href="#box-8">Box 8</a> and <a class="vlink" href="#box-9">Box 9</a>: reception dinner</b><span class="xw">Shade tent by the dance floor</span><ul><li>Bring the fan back from the musicians</li><li>Wooden risers under the eucalyptus garland, then lanterns, tea lights and fresh stems</li><li>Napkins at the place settings; leaf place cards in their brass clips</li><li>Couple's table with its white linen</li><li>Food labels on their small easels at the buffet</li><li>Move both <a class="vlink" href="#wreaths">table wreaths</a> from the guest book table to the couple's table</li></ul></div></td></tr><tr data-min="960"><th scope="row"><time>4:00pm</time></th><td colspan="2" class="has two"><div class="xi"><time>4:25pm</time><b>Private time</b><span class="xw">Hearth Room</span></div></td><td class="has"><div class="xi"><b><a class="vlink" href="#vendor-catering">Olive Table Kitchen</a> sets up</b><span class="xw">Table next to the gazebo</span><ul><li>They bring the warming trays and serving dishes</li><li>2 buffet tables with navy linens, serving spoons, tongs and food labels</li><li>Menu: lemon herb chicken, falafel, saffron rice, roasted vegetables, hummus and flatbread</li><li>We set out our own lemonade from cocktail hour</li></ul></div><div class="xi xcue" id="xpc-7"><b><a class="vlink" href="#games">Lawn games</a></b> <span class="xw"><b class="xopen">To confirm:</b> not in a packed box yet</span><span class="xw">Hearth Room</span><ul><li>Set out the games</li><li>Cornhole, croquet and giant blocks</li></ul></div><div class="xi xcue" id="xpc-8"><time>4:15pm</time><b><a class="vlink" href="#dance-floor">Dance floor</a></b> <span class="xw"><b class="xopen">To confirm:</b> not in a packed box yet</span><span class="xw">Gazebo bar</span><ul><li>Juniper's mic ready for the speeches</li></ul></div><div class="xi"><time>4:25pm</time><b>Bring the couple a plate and a drink</b><span class="xw">Hearth Room</span></div></td></tr><tr data-min="990"><th scope="row"><time>4:30pm</time></th><td colspan="3" class="has all"><div class="xi"><b>Reception</b><span class="xw">Shade tent by the dance floor</span></div><div class="xi"><time>4:45pm</time><b>Grand entrance and welcome</b><span class="xw">Shade tent by the dance floor</span><ul><li>September (Earth, Wind &amp; Fire)</li><li>Short welcome from the couple, who then open the buffet</li><li>Guests take their seats</li></ul></div><div class="xi"><time>4:50pm</time><b>Speeches</b><span class="xw">Juniper's mic</span><ul><li>Mic after Theo's thank you</li><li><a class="vlink" href="#guest-sam">Samuel Reyes</a>, then <a class="vlink" href="#guest-priya">Priya Shah</a>, then anyone</li></ul></div></td></tr><tr data-min="1020"><th scope="row"><time>5:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Dinner begins</b><span class="xw">Buffet style</span><ul><li>Maya and Theo eat first</li></ul></div></td><td class="has"><div class="xi"><b>Dinner begins</b><span class="xw">Buffet style</span><ul><li>Maya and Theo eat first</li></ul></div><div class="xi"><b>Vendor meals</b><span class="xw">Hearth Room</span></div></td></tr><tr data-min="1050"><th scope="row"><time>5:30pm</time></th><td colspan="2" class="has two"><div class="xi"><time>5:45pm</time><b>Spare slot for more portraits</b><ul><li>At <a class="vlink" href="#vendor-photo">Wren</a> decides, based on the light</li></ul></div></td><td></td></tr><tr data-min="1080"><th scope="row"><time>6:00pm</time></th><td></td><td></td><td class="has"><div class="xi xcue" id="xpc-9"><b><a class="vlink" href="#box-9">Box 9</a>: dessert bar and cake</b><span class="xw">Hearth Room and the back porch; cake in the reception</span><ul><li>Sweets split between the Hearth Room and the back porch, on the tiered metal stand and the slate trays</li><li><a class="vlink" href="#vendor-desserts">Sugarline</a>: lemon bars, berry hand pies, pistachio shortbread, spinach puff pastries</li><li>Cake on the marble cake stand, on the cake table with the round navy linen (pressing station), Juniper's cake server, plates and forks; it needs two hours out of the cooler</li><li><a class="vlink" href="#guest-priya">Priya</a> warms the puff pastries in the Creek Cabin 1 oven, 8 min at 325°F</li><li>Hot cider in the Hearth Room; refill the urn, cups, cinnamon sticks and utensils</li><li>Fire ring station: popcorn crate and supplies by the fire</li></ul></div><div class="xi"><b>Juniper staffing begins</b><ul><li>One person, 6:00 to 10:00pm</li></ul></div></td></tr><tr data-min="1110"><th scope="row"><time>6:30pm</time></th><td colspan="2" class="has two"><div class="xi"><b>First dance, then father-daughter dance</b><span class="xw">Reception space</span><ul><li>At Last (Etta James)</li><li>Father-daughter with <a class="vlink" href="#guest-parents">Luis</a>: My Girl (The Temptations)</li></ul></div></td><td class="has"><div class="xi xcue" id="xpc-10"><b><a class="vlink" href="#box-2">Box 2</a>: popcorn</b><span class="xw">Hilltop fire ring</span><ul><li>Check the fire and the popcorn crate</li><li>Cider urn to the Hearth Room</li></ul></div></td></tr><tr data-min="1140"><th scope="row"><time>7:00pm</time></th><td colspan="2" class="has two"><div class="xi"><time>~7:00pm</time><b>Cake cutting, followed by open dancing</b><span class="xw">Reception</span><ul><li>Cut while everyone is still seated; leftovers go to Creek Cabin 1</li><li>Then everything opens: the Dance songs playlist on Juniper's speaker, the lawn games, sweets, cider and popcorn</li></ul></div><div class="xi"><b>Videographer leaves</b></div></td><td class="has"><div class="xi"><time>~7:00pm</time><b>Cake cutting, followed by open dancing</b><span class="xw">Reception</span><ul><li>Cut while everyone is still seated; leftovers go to Creek Cabin 1</li><li>Then everything opens: the Dance songs playlist on Juniper's speaker, the lawn games, sweets, cider and popcorn</li></ul></div></td></tr><tr data-min="1170"><th scope="row"><time>7:30pm</time></th><td colspan="3" class="has all"><div class="xi"><time>~7:30pm</time><b>All-guest photo</b><span class="xw">Dance floor</span></div></td></tr><tr data-min="1200"><th scope="row"><time>8:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Photographer leaves</b></div></td><td></td></tr><tr class="empty" data-min="1230"><th scope="row"><time>8:30pm</time></th><td></td><td></td><td></td></tr><tr data-min="1260"><th scope="row"><time>9:00pm</time></th><td></td><td></td><td class="has"><div class="xi"><b><a class="vlink" href="#vendor-planner">Thistle Day</a> breaks down and leaves</b><ul><li>Stack the chairs</li><li>Clear the reception, ceremony pieces and cocktail hour items</li><li>Sweets, cider, games and popcorn stay out</li></ul></div></td></tr><tr class="empty" data-min="1290"><th scope="row"><time>9:30pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="1320"><th scope="row"><time>10:00pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="1350"><th scope="row"><time>10:30pm</time></th><td></td><td></td><td></td></tr><tr data-min="1380"><th scope="row"><time>11:00pm</time></th><td colspan="3" class="has all"><div class="xi"><b>Quiet time</b><ul><li>All amplified music off: a town noise rule, and Juniper can end the event over repeat noise</li><li>Bar service ends</li><li>The games, fire and cider carry on quietly</li></ul></div></td></tr><tr class="loose"><th scope="row"><time>By 11:00pm</time></th><td></td><td></td><td class="has"><div class="xi"><b>Where everything goes</b><ul><li>Creek Cabin 1: cards, gifts, certificate folder, leftover cake and food</li><li>Pine Hall: family pieces, centerpieces and flowers (<a class="vlink" href="#guest-parents">Diego</a>), supply boxes</li><li>Loose pieces: arch, aisle garlands and table wreaths back in their labeled bags (<a class="vlink" href="#loose-packing">Packing the loose pieces</a>)</li></ul></div></td></tr></tbody></table>
+  </div>
+  <div class="day xpday" id="sunday" role="tabpanel" aria-labelledby="tab-sunday" hidden>
+    <table class="xpt"><colgroup><col class="ct"><col><col><col></colgroup><thead><tr><th scope="col">Time</th><th scope="col">Maya</th><th scope="col">Theo</th><th scope="col">Brooke</th></tr></thead><tbody><tr data-min="630"><th scope="row"><time>10:30am</time></th><td colspan="2" class="has two"><div class="xi"><b>Leave Juniper</b><ul><li>By 11:00am</li></ul></div></td><td></td></tr><tr class="empty" data-min="660"><th scope="row"><time>11:00am</time></th><td></td><td></td><td></td></tr><tr data-min="690"><th scope="row"><time>11:30am</time></th><td colspan="2" class="has two"><div class="xi"><b>Pack up the loose pieces</b><ul><li>If not done Saturday night: arch, aisle garlands and table wreaths into their labeled bags (<a class="vlink" href="#loose-packing">Packing the loose pieces</a>)</li></ul></div></td><td></td></tr><tr data-min="720"><th scope="row"><time>12:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Checkout</b><ul><li>Couple, family and overnight guests</li></ul></div></td><td></td></tr><tr class="empty" data-min="750"><th scope="row"><time>12:30pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="780"><th scope="row"><time>1:00pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="810"><th scope="row"><time>1:30pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="840"><th scope="row"><time>2:00pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="870"><th scope="row"><time>2:30pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="900"><th scope="row"><time>3:00pm</time></th><td></td><td></td><td></td></tr><tr class="empty" data-min="930"><th scope="row"><time>3:30pm</time></th><td></td><td></td><td></td></tr><tr data-min="960"><th scope="row"><time>4:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Golden hour portraits</b><span class="xw">Aspen Meadow Park</span><ul><li>Arrive between 3:00 and 5:00pm</li></ul></div></td><td></td></tr><tr class="empty" data-min="990"><th scope="row"><time>4:30pm</time></th><td></td><td></td><td></td></tr><tr data-min="1020"><th scope="row"><time>5:00pm</time></th><td colspan="2" class="has two"><div class="xi"><b>Shade tent takedown finished</b><ul><li>Shade tent and chairs collected after checkout</li></ul></div></td><td></td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="page" id="maps" role="tabpanel" aria-labelledby="tab-maps" hidden>
+  <div class="part" id="setup">
+    <h3>Setup map</h3>
+    <figure>
+      <div class="map setupmap">
+        <img src="setup-map.webp" alt="Illustrated map of the Pine Hall grounds: the ceremony arch and chairs on the right, the musicians' umbrella above them, a garland on the porch, the fire ring with two benches, tables beside the gazebo, and the arrival table by the Hearth Room" width="1457" height="1079">
+          <span class="rooflabel" style="left:32.26%;top:28.27%" aria-hidden="true">Pine Hall</span>
+          <span class="rooflabel" style="left:85.79%;top:16.68%" aria-hidden="true">Gazebo</span>
+          <span class="rooflabel" style="left:73.44%;top:69.05%" aria-hidden="true">Hearth Room</span>
+          <button type="button" class="pin spin" data-spot="ceremony" style="left:91.76%;top:24.56%" aria-pressed="false" aria-label="Ceremony">6</button>
+          <button type="button" class="pin spin" data-spot="music" style="left:87.99%;top:9.73%" aria-pressed="false" aria-label="Musicians">&#9835;</button>
+          <button type="button" class="pin spin" data-spot="banner" style="left:52.64%;top:34.29%" aria-pressed="false" aria-label="Porch garland">3</button>
+          <button type="button" class="pin spin" data-spot="fire" style="left:46.81%;top:12.97%" aria-pressed="false" aria-label="Fire ring">2</button>
+          <button type="button" class="pin spin" data-spot="dinner" style="left:30.34%;top:23.63%" aria-pressed="false" aria-label="Reception dinner">8 &middot; 9</button>
+          <button type="button" class="pin spin" data-spot="tables" style="left:40.84%;top:65.99%" aria-pressed="false" aria-label="Welcome table">2</button>
+          <button type="button" class="sdot" data-spot="lodge" style="left:65.68%;top:44.49%" aria-pressed="false" aria-label="Pine Hall"></button>
+          <button type="button" class="sdot" data-spot="stage" style="left:14.21%;top:34.29%" aria-pressed="false" aria-label="Gazebo, dance floor and buffet"></button>
+          <button type="button" class="sdot" data-spot="hearth" style="left:26.56%;top:82.48%" aria-pressed="false" aria-label="Hearth Room"></button>
+          <button type="button" class="sdot" data-spot="cocktail" style="left:36.99%;top:4.17%" aria-pressed="false" aria-label="Cocktail hour, this way"></button>
+          <div class="mpop spop" id="spop" role="status" hidden></div>
+      </div>
+    </figure>
+      <template data-spot="ceremony"><b>Ceremony</b><ul><li>Arch goes up Friday ~5:15pm</li><li>Chairs and florals Saturday from 10:00am</li><li>Ceremony at 3:00pm</li></ul><p class="spop-box"><a href="#box-6">Box 6</a> &middot; <a href="#arch">Arch</a> &middot; <a href="#aisle-garlands">Lanterns</a></p></template>
+      <template data-spot="music"><b>Musicians</b><ul><li>Umbrella and fan Saturday from 11:30am</li><li>They play the ceremony and cocktail hour from under the umbrella</li></ul><p class="spop-box"><a href="#musicians">Musicians (no box)</a></p></template>
+      <template data-spot="banner"><b>Porch garland</b><ul><li>Hung Saturday from 9:30am</li></ul><p class="spop-box"><a href="#box-3">Box 3</a></p></template>
+      <template data-spot="fire"><b>Fire ring</b><ul><li>Set up Friday ~5:15pm</li><li>Popcorn Friday ~9:00pm and Saturday evening</li></ul><p class="spop-box"><a href="#box-2">Box 2</a></p></template>
+      <template data-spot="dinner"><b>Reception dinner</b><ul><li>Set up Saturday from 3:30pm, during cocktail hour</li><li>Patio tables moved under the shade tent Friday</li><li>Dinner at 5:00pm, next to the gazebo</li></ul><p class="spop-box"><a href="#box-8">Box 8</a> &middot; <a href="#box-9">Box 9</a></p></template>
+      <template data-spot="tables"><b>Welcome table</b><ul><li>Friday ~5:15pm: welcome notes and room assignments</li><li>The guest book table is in front of Pine Hall</li></ul><p class="spop-box"><a href="#box-2">Box 2</a></p></template>
+      <template data-spot="lodge"><b>Pine Hall</b><ul><li>Friday 8:00pm: welcome dinner in the kitchen</li><li>Saturday from 7:45am: hair and makeup; Maya gets ready here</li><li>Saturday from 9:00am: the guest book table out front (box 5)</li><li>1:30pm: first look, outside Pine Hall or on the footbridge</li><li>Rain plan: cocktail hour goes indoors</li></ul></template>
+      <template data-spot="stage"><b>Gazebo, dance floor and buffet</b><ul><li>4:00pm: Olive Table Kitchen sets up the buffet next to the gazebo</li><li>4:45pm: grand entrance; 4:50pm: speeches on Juniper's mic</li><li>5:00pm: dinner opens, buffet style; Maya and Theo eat first</li><li>Cake and half the sweets, back porch, from 6:00pm (box 9)</li><li>6:30pm: first dance, then the father-daughter dance</li><li>After the cake: dancing until 11:00pm</li></ul></template>
+      <template data-spot="hearth"><b>Hearth Room</b><ul><li>Friday ~5:15pm: clear the room and set the tables</li><li>Saturday 4:25pm: the couple's private time</li><li>5:00pm: vendor meals</li><li>Saturday from 6:00pm: hot cider and half the sweets (box 9)</li><li>Lawn games on the grass in front of the Hearth Room</li></ul></template>
+      <template data-spot="cocktail"><b>Cocktail hour, this way</b><ul><li>Down the path to the south, in the creek meadow past this view</li><li>3:30pm, after the ceremony (box 7)</li><li>In the Big House if it rains</li></ul></template>
+  </div>
+
+  <div class="part" id="lodging">
+    <h3>Lodging</h3>
+    <div class="lodge">
+      <figure>
+        <div class="map lodgemap">
+          <img src="juniper-map.webp" alt="Illustrated map of Juniper Lodge with the creek at the top, four Creek cabins along it, the Orchard Cabin on the left and the Big House at the bottom" width="825" height="1906">
+          <button type="button" class="pin" data-cabin="r4" style="left:63.50%;top:13.2%" aria-pressed="false">C4</button>
+          <button type="button" class="pin" data-cabin="r3" style="left:52.10%;top:15.2%" aria-pressed="false">C3</button>
+          <button type="button" class="pin" data-cabin="r2" style="left:38.40%;top:15.2%" aria-pressed="false">C2</button>
+          <button type="button" class="pin" data-cabin="r1" style="left:25.30%;top:15.9%" aria-pressed="false">C1</button>
+          <button type="button" class="pin" data-cabin="family" style="left:22.40%;top:60.6%" aria-pressed="false">Orchard Cabin</button>
+          <button type="button" class="pin" data-cabin="main" style="left:67.20%;top:74.5%" aria-pressed="false">Big House</button>
+          <div class="mbox" data-cabin="main" style="left:52.84%;top:74.08%;width:28.61%;height:7.56%" aria-hidden="true"></div>
+          <div class="mbox" data-cabin="family" style="left:14.31%;top:60.18%;width:16.24%;height:5.30%" aria-hidden="true"></div>
+          <div class="mbox" data-cabin="r1" style="left:20.24%;top:15.48%;width:10.18%;height:4.77%" aria-hidden="true"></div>
+          <div class="mbox" data-cabin="r2" style="left:33.34%;top:14.80%;width:10.18%;height:4.51%" aria-hidden="true"></div>
+          <div class="mbox" data-cabin="r3" style="left:47.15%;top:14.80%;width:9.82%;height:4.51%" aria-hidden="true"></div>
+          <div class="mbox" data-cabin="r4" style="left:58.18%;top:12.80%;width:10.55%;height:4.67%" aria-hidden="true"></div>
+          <div class="mpop" id="mpop" role="status" hidden></div>
+        </div>
+      </figure>
+
+      <div class="cabins">
+        <div class="cabin" id="cabin-main" data-cabin="main" tabindex="0" role="button" aria-pressed="false">
+          <h4>Big House <small>Pine Hall</small></h4>
+          <div class="floor">Bunk room</div>
+          <div class="bed"><span class="t">Twin</span><span><span class="who" data-name="Kenji"><a class="vlink" href="#guest-priya">Kenji</a></span></span></div>
+          <div class="floor">Bottom floor</div>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Maya"><a class="vlink" href="#guest-maya">Maya</a></span>, <span class="who" data-name="Priya"><a class="vlink" href="#guest-priya">Priya</a></span></span></div>
+          <div class="bed"><span class="t">Pull-out</span><span class="free">open</span></div>
+          <div class="floor">Top floor</div>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Rosa"><a class="vlink" href="#guest-parents">Rosa</a></span>, <span class="who" data-name="Luis"><a class="vlink" href="#guest-parents">Luis</a></span></span></div>
+          <div class="bed"><span class="t">Pull-out</span><span><span class="who" data-name="Diego"><a class="vlink" href="#guest-parents">Diego</a></span></span></div>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Peter"><a class="vlink" href="#guest-peter">Peter</a></span>, <span class="who" data-name="Anne"><a class="vlink" href="#guest-peter">Anne</a></span></span></div>
+        </div>
+        <div class="cabin" id="cabin-family" data-cabin="family" tabindex="0" role="button" aria-pressed="false">
+          <h4>Orchard Cabin</h4>
+          <div class="floor">Bottom floor</div>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Milo"><a class="vlink" href="#guest-milo">Milo</a></span>, <span class="who" data-name="Jade"><a class="vlink" href="#guest-milo">Jade</a></span></span></div>
+          <div class="floor">Loft</div>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Nora"><a class="vlink" href="#guest-nora">Nora</a></span>, <span class="who" data-name="Finn"><a class="vlink" href="#guest-nora">Finn</a></span></span></div>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Iris"><a class="vlink" href="#guest-iris">Iris</a></span>, <span class="who" data-name="Ezra"><a class="vlink" href="#guest-iris">Ezra</a></span></span></div>
+        </div>
+        <div class="cabin" id="cabin-r1" data-cabin="r1" tabindex="0" role="button" aria-pressed="false">
+          <h4>Creek cabin 1</h4>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Theo"><a class="vlink" href="#guest-theo">Theo</a></span></span></div>
+          <div class="bed"><span class="t">Pull-out</span><span><span class="who" data-name="Biscuit"><a class="vlink" href="#guest-theo">Biscuit the dog</a></span></span></div>
+        </div>
+        <div class="cabin" id="cabin-r2" data-cabin="r2" tabindex="0" role="button" aria-pressed="false">
+          <h4>Creek cabin 2</h4>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Owen"><a class="vlink" href="#guest-owen">Owen</a></span>, <span class="who" data-name="Leila"><a class="vlink" href="#guest-owen">Leila</a></span></span></div>
+          <div class="bed"><span class="t">Pull-out</span><span class="free">open</span></div>
+        </div>
+        <div class="cabin" id="cabin-r3" data-cabin="r3" tabindex="0" role="button" aria-pressed="false">
+          <h4>Creek cabin 3</h4>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Sam"><a class="vlink" href="#guest-sam">Sam</a></span>, <span class="who" data-name="Eli"><a class="vlink" href="#guest-sam">Eli</a></span></span></div>
+          <div class="bed"><span class="t">Pull-out</span><span class="free">open</span></div>
+        </div>
+        <div class="cabin" id="cabin-r4" data-cabin="r4" tabindex="0" role="button" aria-pressed="false">
+          <h4>Creek cabin 4</h4>
+          <div class="bed"><span class="t">King</span><span><span class="who" data-name="Joan"><a class="vlink" href="#guest-joan">Joan</a></span></span></div>
+          <div class="bed"><span class="t">Pull-out</span><span><span class="who" data-name="Clara"><a class="vlink" href="#guest-clara">Clara</a></span>, <span class="who" data-name="James"><a class="vlink" href="#guest-clara">James</a></span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="ceremony">
+    <h3>Ceremony seating <small>Saturday 3:00pm</small></h3>
+    <p class="lede">In the meadow beside the Big House, by the back porch. The front row is reserved for the five people named; everyone else sits where they like.</p>
+    <figure>
+      <div class="map"><img src="ceremony-seating.webp" alt="Ceremony seating: the wedding party standing at the wooden arch, rows of chairs each side of the aisle, the front row reserved for Rosa, Luis and Diego on one side and Joan and James on the other" width="1269" height="1240"></div>
+    </figure>
+  </div>
+
+  <div class="part" id="dinner">
+    <h3>Dinner seating <small>Saturday 5:00pm</small></h3>
+    <p class="lede">Four round guest tables, named after trees. The couple sit facing them.</p>
+    <figure>
+      <div class="map"><img src="reception-seating.webp" alt="Reception seating: tables Aspen and Birch with Jade, Nora, Iris, Joan, Rosa and Luis on one side and Milo, Finn, Ezra, Anne, Peter and Diego on the other; tables Cedar and Willow with James, Kenji, Owen and Sam on one side and Clara, Priya, Leila and Eli on the other; the couple's table facing the guests, the cake on a small table, two buffet tables by the dance floor" width="1200" height="1310"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="page" id="boxes" role="tabpanel" aria-labelledby="tab-boxes" hidden>
+  <div class="boxbar"><span class="count" id="boxcount" aria-live="polite"></span><button type="button" id="boxreset">Reset all</button></div>
+
+  <article class="set note" id="crates">
+    <header><div><h3>Note: crates</h3></div></header>
+    <p class="how">Each crate has a card inside the lid that says what it's for. Check it before you use anything.</p>
+  </article>
+
+  <article class="set note" id="pressing">
+    <header><div><h3>Note: linens and the pressing station</h3></div></header>
+    <p class="how">All the table linens and the fabric garland get ironed Friday night (<a href="#box-3">Box 3</a>). Whenever a step calls for a linen, take it from the pressing station.</p>
+  </article>
+
+  <article class="set" id="box-2">
+    <header><span class="num" aria-hidden="true">2</span><div><h3>Friday setup</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Friday from about 5:15pm, the day before the wedding</dd><dt>Where</dt><dd>Baskets in every cabin; notes on the arrival table by the Hearth Room door; popcorn at the hilltop fire ring</dd></dl>
+    <ul class="items">
+      <li><span class="q">1</span>Popcorn crate</li>
+      <li><span class="q">2</span>Long-handled popcorn poppers</li>
+      <li><span class="q">6</span>Paper popcorn sleeves, in a tin</li>
+      <li><span class="q">&nbsp;</span>Kindling bundles</li>
+      <li><span class="q">2</span>Long matches</li>
+      <li><span class="q">20</span>Honey jar favors</li>
+      <li><span class="q">18</span>Cocoa tins</li>
+      <li><span class="q">&nbsp;</span>Basket notes</li>
+      <li><span class="q">&nbsp;</span>Welcome notes</li>
+      <li><span class="q">&nbsp;</span>Room assignments</li>
+      <li><span class="q">&nbsp;</span>Room tags</li>
+      <li><span class="q">&nbsp;</span>Granola and dried fruit, for the guests' breakfasts</li>
+      <li><span class="q">&nbsp;</span>Pancake signs, pretzels (3 bags), lanterns (2), a cribbage board, Hale welcome sign <span class="tag">couple</span></li>
+    </ul>
+    <ol class="steps">
+      <li><b>Baskets.</b> One in every cabin, one per room, with a basket note. Each basket also gets a quilt and breakfast (muffins and yogurt) in that cabin's fridge. Breakfast notes are in the welcome notes.</li>
+      <li><b>Arrival table.</b> Welcome notes and room assignments go on the arrival table, with the cabin list where guests see it first.</li>
+      <li><b>Room tags.</b> Match each tag to the Lodging map and hang it on: <b>twine only, no nails</b> on Juniper's buildings.</li>
+      <li><b>Popcorn.</b> Crate, poppers, kindling and matches go to the hilltop fire ring. Firewood comes from Juniper. On Saturday evening the cider moves to the Hearth Room.</li>
+      <li><b>Couple's items.</b> Maya and Theo use the pancake signs, pretzels, lanterns, cribbage board and welcome sign themselves. Nothing to set up.</li>
+    </ol>
+    <p class="confirm"><b>To confirm:</b> popcorn kernels, oil, salt, cider mix, the urn, and the fire ring benches. None of them are in this box.</p>
+    <div class="shots">
+      <a href="box2-labels.webp"><img src="box2-labels.webp" loading="lazy" alt="Box 2 labels: Friday Setup" width="1058" height="504"><span>Labels</span></a>
+      <a href="box2-popcorn-crate.webp"><img src="box2-popcorn-crate.webp" loading="lazy" alt="Box 2 popcorn crate" width="1200" height="1129"><span>Popcorn crate</span></a>
+      <a href="box2-cribbage-kindling.webp"><img src="box2-cribbage-kindling.webp" loading="lazy" alt="Box 2 cribbage board and kindling" width="1200" height="1077"><span>Cribbage and kindling</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-3">
+    <header><span class="num" aria-hidden="true">3</span><div><h3>Linens</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Friday night: iron everything. Saturday: take each one from the pressing station when it's needed</dd><dt>Where</dt><dd>The pressing station; the garland goes on the Big House front porch</dd></dl>
+    <ul class="items">
+      <li><span class="q">&nbsp;</span>White linen runners: arrival table and guest book table</li>
+      <li><span class="q">2</span>Navy linens: buffet tables in the shade tent</li>
+      <li><span class="q">4</span>Navy linens: cocktail hour</li>
+      <li><span class="q">1</span>Sage tablecloth: sweets table in the Hearth Room</li>
+      <li><span class="q">1</span>Round navy tablecloth: cake table</li>
+      <li><span class="q">1</span>Fabric garland</li>
+    </ul>
+    <ol class="steps">
+      <li><b>Iron.</b> Iron all the linens and the fabric garland Friday night so they're smooth for Saturday. Keep them at the pressing station until they're needed.</li>
+      <li><b>Garland.</b> Saturday from 9:30am, hang it on the Big House front porch. Hang it with: <b>twine only, no nails</b> on Juniper's buildings.</li>
+      <li><b>Guest dining tables.</b> No tablecloths. The risers and garland go straight on them (<a href="#box-8">Box 8</a>).</li>
+    </ol>
+    <div class="shots">
+      <a href="box3-labels.webp"><img src="box3-labels.webp" loading="lazy" alt="Box 3 labels: Linens" width="1200" height="288"><span>Labels</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-4">
+    <header><span class="num" aria-hidden="true">4</span><div><h3>Details</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday 11:30am, when Wren arrives</dd><dt>Where</dt><dd>Pine Hall; for Wren, the photographer, to shoot the detail photos</dd></dl>
+    <ul class="items">
+      <li><span class="q">&nbsp;</span>Invitation set</li>
+      <li><span class="q">1</span>Menu cards</li>
+      <li><span class="q">&nbsp;</span>Ribbon spools</li>
+      <li><span class="q">&nbsp;</span>Pressed flower card</li>
+      <li><span class="q">1</span>Table number cards</li>
+      <li><span class="q">1</span>Ring dish</li>
+    </ul>
+    <ol class="steps">
+      <li>Hand Wren this box, plus these things that aren't in it: Maya's hair comb, Maya's and Theo's shoes, and Theo's cufflinks.</li>
+    </ol>
+    <div class="shots">
+      <a href="box4-label.webp"><img src="box4-label.webp" loading="lazy" alt="Box 4 label: Details" width="1200" height="608"><span>Label</span></a>
+      <a href="box4-contents.webp"><img src="box4-contents.webp" loading="lazy" alt="Box 4 contents" width="1157" height="1200"><span>Contents</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-5">
+    <header><span class="num" aria-hidden="true">5</span><div><h3>Guest book table</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 9:00am</dd><dt>Where</dt><dd>In front of Pine Hall</dd></dl>
+    <ul class="items">
+      <li><span class="q">1</span>Farm table <span class="tag">at Juniper</span></li>
+      <li><span class="q">1</span>White linen runner <span class="tag">pressing station</span></li>
+      <li><span class="q">1</span>Jar of wildflowers, on a corner of the table</li>
+      <li><span class="q">2</span>Table wreaths, <a href="#wreaths">see Loose pieces</a></li>
+      <li><span class="q">&nbsp;</span>Spare greenery</li>
+      <li><span class="q">4</span>Framed signs</li>
+      <li><span class="q">1</span>Guest book journal</li>
+      <li><span class="q">2</span>String lights</li>
+      <li><span class="q">1</span>Prop basket with straw hats and frames</li>
+      <li><span class="q">1</span>Typewriter, ribbon checked</li>
+      <li><span class="q">3</span>Packs of blank cards</li>
+      <li><span class="q">1</span>Wooden tray with a slot, for the typed cards</li>
+      <li><span class="q">1</span>Bookmark favors</li>
+      <li><span class="q">&nbsp;</span>Fountain pens</li>
+      <li><span class="q">1</span>Birdcage card holder</li>
+      <li><span class="q">22</span>Seed packet favors</li>
+    </ul>
+    <ol class="steps">
+      <li><b>Framed signs.</b> Stand the three frames along the table. Set each item directly in front of its frame:
+        <ul><li>Leave a Note: the guest book journal and pens.</li><li>Dress Up: the prop basket.</li><li>Type It Out: the typewriter, blank cards and card tray.</li><li>Cards and Gifts: the birdcage, with gifts set beside it.</li></ul></li>
+      <li><b>Prop basket.</b> Set it at the end of the table with the frames on top.</li>
+      <li><b>String lights.</b> Wind them once around the table edge and tuck the battery pack underneath.</li>
+      <li><b>Typewriter.</b> Feed in one card and stack the rest in the wooden tray beside it.</li>
+      <li><b>Seed packets.</b> Fan them out on the table for guests to take.</li>
+      <li><b>End of the night.</b> Cards and gifts go to Creek Cabin 1.</li>
+    </ol>
+    <div class="shots">
+      <a href="box5-labels.webp"><img src="box5-labels.webp" loading="lazy" alt="Box 5 labels: Guest Book Table" width="1200" height="303"><span>Labels</span></a>
+      <a href="box5-contents.webp"><img src="box5-contents.webp" loading="lazy" alt="Box 5 contents" width="1067" height="1200"><span>Contents</span></a>
+      <a href="box5-framed-signs.webp"><img src="box5-framed-signs.webp" loading="lazy" alt="Box 5 framed signs" width="900" height="1200"><span>Step 1: signs</span></a>
+      <a href="box5-prop-basket.webp"><img src="box5-prop-basket.webp" loading="lazy" alt="Box 5 prop basket" width="900" height="1200"><span>Step 2: prop basket</span></a>
+      <a href="box5-string-lights.webp"><img src="box5-string-lights.webp" loading="lazy" alt="Box 5 string lights along the table edge" width="1200" height="800"><span>Step 3: lights</span></a>
+      <a href="box5-typewriter.webp"><img src="box5-typewriter.webp" loading="lazy" alt="Box 5 typewriter with the card tray" width="1200" height="880"><span>Step 4: typewriter</span></a>
+      <a href="box5-seed-packets.webp"><img src="box5-seed-packets.webp" loading="lazy" alt="Box 5 seed packet favors" width="900" height="1200"><span>Step 5: seed packets</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-6">
+    <header><span class="num" aria-hidden="true">6</span><div><h3>Wedding ceremony</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 10:00am</dd><dt>Where</dt><dd>Pine Hall courtyard</dd></dl>
+    <ul class="items">
+      <li><span class="q">&nbsp;</span>Lavender bundles</li>
+      <li><span class="q">1</span>Ring pillow</li>
+      <li><span class="q">&nbsp;</span>Reserved ribbons</li>
+    </ul>
+    <ol class="steps">
+      <li><b>Reserved ribbons.</b> Tie them to the backs of the first-row chairs.</li>
+      <li><b>Lavender bundles.</b> Tie one to each aisle-end chair. Extra lavender goes in the basket for the send-off. If it runs short, ask Theo.</li>
+      <li><b>Ring pillow.</b> Set it on the officiant's stand, to the right of the arch (<a href="#ceremony">Ceremony seating</a>).</li>
+      <li><b>Also for the ceremony:</b> the <a href="#arch">Wooden Arch</a> and the <a href="#aisle-garlands">Aisle Lanterns</a>. White umbrellas are at Juniper in case of rain.</li>
+    </ol>
+    <div class="shots">
+      <a href="box6-labels.webp"><img src="box6-labels.webp" loading="lazy" alt="Box 6 labels: Wedding Ceremony" width="1200" height="657"><span>Labels</span></a>
+      <a href="box6-reserved-ribbon.webp"><img src="box6-reserved-ribbon.webp" loading="lazy" alt="Box 6 reserved ribbon tied to a chair" width="1200" height="828"><span>Step 1: reserved ribbon</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-7">
+    <header><span class="num" aria-hidden="true">7</span><div><h3>Cocktail hour <small class="fragile">fragile</small></h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 12:30pm</dd><dt>Where</dt><dd>Creek meadow, down the path to the south; the Big House if it rains</dd></dl>
+    <ul class="items">
+      <li><span class="q">2</span>Amber bud vases, wrapped in kraft paper</li>
+      <li><span class="q">18</span>Stoneware plates with a blue rim</li>
+      <li><span class="q">&nbsp;</span>Cream napkins</li>
+      <li><span class="q">4</span>Navy linens <span class="tag">pressing station</span></li>
+    </ul>
+    <ol class="steps">
+      <li><b>Bud vases.</b> They're glass, so unwrap them carefully. Add fresh stems and set them on the standing tables.</li>
+      <li><b>Juniper pitchers.</b> Take a few of Juniper's white pitchers from the pantry too. Fill them with fresh flowers and set them on the standing tables with the bud vases.</li>
+      <li><b>Plates.</b> Stack them next to the cheese boards so guests can serve themselves.</li>
+      <li><b>Last.</b> Cheese boards and ice go out last so they stay fresh.</li>
+    </ol>
+    <div class="shots">
+      <a href="box7-labels.webp"><img src="box7-labels.webp" loading="lazy" alt="Box 7 labels: Cocktail Hour" width="1200" height="498"><span>Labels</span></a>
+      <a href="box7-amber-vases.webp"><img src="box7-amber-vases.webp" loading="lazy" alt="Box 7 amber vases and stoneware plates" width="1200" height="1041"><span>Vases and plates</span></a>
+      <a href="box7-pitchers.webp"><img src="box7-pitchers.webp" loading="lazy" alt="Juniper's white pitchers" width="1200" height="768"><span>Step 2: Juniper pitchers</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-8">
+    <header><span class="num" aria-hidden="true">8</span><div><h3>Reception</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 3:30pm, during cocktail hour</dd><dt>Where</dt><dd>Guest dining tables, in the shade tent by the dance floor</dd></dl>
+    <ul class="items">
+      <li><span class="q">&nbsp;</span>Eucalyptus garlands</li>
+      <li><span class="q">&nbsp;</span>Wooden risers</li>
+    </ul>
+    <ol class="steps">
+      <li>Set two risers along the center of each table, taller one in the middle.</li>
+      <li>Drape a eucalyptus garland over and between the risers. No tablecloth underneath.</li>
+      <li>Set a lantern on each riser.</li>
+      <li>Space the tea lights along the garland between the lanterns.</li>
+      <li>Tuck a few fresh stems into the garland to finish.</li>
+    </ol>
+    <p class="confirm"><b>To confirm:</b> which box holds the tea lights and spare lantern batteries.</p>
+    <div class="shots">
+      <a href="box8-labels.webp"><img src="box8-labels.webp" loading="lazy" alt="Box 8 labels: Reception" width="1200" height="522"><span>Labels</span></a>
+      <a href="box8-step1-risers.webp"><img src="box8-step1-risers.webp" loading="lazy" alt="Box 8 step 1: wooden risers down the table" width="1048" height="1200"><span>Step 1: risers</span></a>
+      <a href="box8-step2-garland.webp"><img src="box8-step2-garland.webp" loading="lazy" alt="Box 8 step 2: eucalyptus garland over the risers" width="849" height="1200"><span>Step 2: garland</span></a>
+      <a href="box8-finished-table-1.webp"><img src="box8-finished-table-1.webp" loading="lazy" alt="Box 8 finished table" width="1154" height="1200"><span>Finished</span></a>
+      <a href="box8-finished-table-2.webp"><img src="box8-finished-table-2.webp" loading="lazy" alt="Box 8 finished table, second view" width="1188" height="1200"><span>Finished, 2</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="box-9">
+    <header><span class="num" aria-hidden="true">9</span><div><h3>Reception and dessert</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 3:30pm (napkins, place cards); from 6:00pm (sweets and cake)</dd><dt>Where</dt><dd>Reception tables; sweets split between the Hearth Room and the back porch</dd></dl>
+    <ul class="items">
+      <li><span class="q">1</span>Marble cake stand with a brass base</li>
+      <li><span class="q">1</span>Tiered metal stand with three plates</li>
+      <li><span class="q">&nbsp;</span>Slate trays, about 4 to 5</li>
+      <li><span class="q">18</span>Dinner napkins: 9 navy, 9 cream, 6 rust</li>
+      <li><span class="q">&nbsp;</span>Place cards: pressed-leaf cards with each guest's name, and a brass clip for each</li>
+      <li><span class="q">&nbsp;</span>Small easels and slate food labels, in a tote</li>
+    </ul>
+    <ol class="steps">
+      <li><b>Cake stand.</b> Use the marble stand for the cake. It goes on the cake table with the round navy linen (pressing station). The cake server comes from Juniper. Cake cutting is after the formal dances.</li>
+      <li><b>Desserts.</b> Split between the Hearth Room (on the sage tablecloth) and the back porch. Priya and Kenji arrange the sweets on the tiered stand and slate trays. The slate chips easily, so handle it with care.</li>
+      <li><b>Dinner napkins.</b> One at each seat. Pick whichever fold you like and alternate the colors.</li>
+      <li><b>Place cards.</b> Stand each card in a brass clip and set them on the tables, following the <a href="#dinner">dinner seating</a> map.</li>
+      <li><b>Food labels.</b> Set each slate label on its easel in front of the matching dish.</li>
+    </ol>
+    <div class="shots">
+      <a href="box9-labels.webp"><img src="box9-labels.webp" loading="lazy" alt="Box 9 labels: Reception" width="1200" height="408"><span>Labels</span></a>
+      <a href="box9-packed.webp"><img src="box9-packed.webp" loading="lazy" alt="Box 9 as packed" width="1090" height="1200"><span>As packed</span></a>
+      <a href="box9-cake-stand-top.webp"><img src="box9-cake-stand-top.webp" loading="lazy" alt="Box 9 marble cake stand, top" width="1200" height="880"><span>Step 1: cake stand</span></a>
+      <a href="box9-tiered-stand.webp"><img src="box9-tiered-stand.webp" loading="lazy" alt="Box 9 tiered stand, folded flat" width="1168" height="1200"><span>Step 2: tiered stand</span></a>
+      <a href="box9-napkins.webp"><img src="box9-napkins.webp" loading="lazy" alt="Box 9 dinner napkins in three colors" width="1200" height="1200"><span>Step 3: napkins</span></a>
+      <a href="box9-place-card.webp"><img src="box9-place-card.webp" loading="lazy" alt="Box 9 leaf place card in its brass clip" width="873" height="1200"><span>Step 4: place card</span></a>
+      <a href="box9-food-labels.webp"><img src="box9-food-labels.webp" loading="lazy" alt="Box 9 slate labels and easels" width="1200" height="800"><span>Step 5: food labels</span></a>
+    </div>
+  </article>
+
+  <h3 class="boxgroup">Loose pieces <small>not in a numbered box</small></h3>
+
+  <article class="set" id="arch">
+    <header><span class="num ready" aria-hidden="true">Loose</span><div><h3>Wooden arch</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Friday from about 5:15pm</dd><dt>Where</dt><dd>Pine Hall courtyard</dd></dl>
+    <ol class="steps">
+      <li><b>Assembling.</b> The arch is six wooden bars with colored tape on each end. Match the colors, push in the pegs, and stand it up with two people.</li>
+      <li><b>Taking it down.</b> Pull the pegs to separate the bars. Then see <a href="#loose-packing">Packing the loose pieces</a>.</li>
+    </ol>
+    <div class="shots">
+      <a href="arch-color-tape.webp"><img src="arch-color-tape.webp" loading="lazy" alt="Arch bars marked with colored tape" width="838" height="1200"><span>Color matching</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="aisle-garlands">
+    <header><span class="num ready" aria-hidden="true">Loose</span><div><h3>Aisle lanterns <small>6</small></h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 10:00am</dd><dt>Where</dt><dd>Ceremony aisle, beside every second row</dd></dl>
+    <ol class="steps">
+      <li><b>Setting up.</b> Set each lantern on the grass, ring a garland around its base and switch on the candle.</li>
+      <li><b>Packing up.</b> Coil each garland into its own labeled bag, the same way it arrived.</li>
+    </ol>
+    <div class="shots">
+      <a href="aisle-garland-bag.webp"><img src="aisle-garland-bag.webp" loading="lazy" alt="Aisle garland coiled in its bag" width="1012" height="1200"><span>How it arrives</span></a>
+      <a href="aisle-lantern-set.webp"><img src="aisle-lantern-set.webp" loading="lazy" alt="Aisle lantern with its garland" width="1200" height="1151"><span>Set out</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="wreaths">
+    <header><span class="num ready" aria-hidden="true">Loose</span><div><h3>Table wreaths <small>2</small></h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 9:00am; moved at 3:30pm</dd><dt>Where</dt><dd>The guest book table, then the couple's table at the reception</dd></dl>
+    <ol class="steps">
+      <li>Two large faux wreaths: eucalyptus, olive and white berries. Set both on the guest book table (<a href="#box-5">Box 5</a>).</li>
+      <li>At 3:30pm, during reception setup, move both to the couple's table.</li>
+    </ol>
+    <div class="shots">
+      <a href="table-wreath.webp"><img src="table-wreath.webp" loading="lazy" alt="Table wreath" width="1169" height="1200"><span>Wreath</span></a>
+    </div>
+  </article>
+
+  <article class="set" id="loose-packing">
+    <header><span class="num ready" aria-hidden="true">Pack</span><div><h3>Packing the loose pieces</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday night breakdown, or Sunday before the 12:00pm checkout</dd></dl>
+    <p class="how">For the arch, the aisle garlands and the table wreaths. Each bag is labeled with what goes inside it. Pack each piece into the bag whose label matches. Pull the arch pegs before bagging the bars.</p>
+  </article>
+
+  <h3 class="boxgroup">Not in a packed box</h3>
+
+  <article class="set" id="welcome-dinner">
+    <header><div><h3>Welcome dinner</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Friday 8:00pm</dd><dt>Where</dt><dd>Big House kitchen counter</dd></dl>
+    <p class="how">Compostable plates, forks and napkins are in the couple's weekend tote. The pizza boxes go on the counter next to them.</p>
+  </article>
+
+  <article class="set" id="musicians">
+    <header><div><h3>Musicians</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 11:30am</dd><dt>Where</dt><dd>Pine Hall courtyard</dd></dl>
+    <ul class="items">
+      <li><span class="q">1</span>Shade umbrella, travels on its own</li>
+      <li><span class="q">1</span>Standing fan from the porch</li>
+      <li><span class="q">1</span>Extension cord to the musicians' speaker</li>
+    </ul>
+    <p class="how">The umbrella is required: the musicians won't play in full sun. After cocktail hour the fan goes back to the porch.</p>
+  </article>
+
+  <article class="set" id="games">
+    <header><div><h3>Lawn games</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 4:00pm</dd><dt>Where</dt><dd>Grass in front of the Hearth Room</dd></dl>
+    <ul class="items">
+      <li><span class="q">1</span>Cornhole boards and bags</li>
+      <li><span class="q">1</span>Croquet set, Clara brings it</li>
+      <li><span class="q">1</span>Giant wooden blocks</li>
+      <li><span class="q">&nbsp;</span>Picnic blankets <span class="tag">at Juniper</span></li>
+    </ul>
+    <p class="confirm"><b>To confirm:</b> the croquet set is still being borrowed.</p>
+  </article>
+
+  <article class="set" id="dance-floor">
+    <header><div><h3>Dance floor</h3></div></header>
+    <dl class="boxfacts"><dt>When</dt><dd>Saturday from 4:15pm</dd><dt>Where</dt><dd>Gazebo bar by the dance floor</dd></dl>
+    <ul class="items">
+      <li><span class="q">1</span>Speaker and wireless mic <span class="tag">at Juniper</span></li>
+      <li><span class="q">1</span>Tablet with the playlists</li>
+    </ul>
+    <p class="how">Mic ready for the speeches after the 4:45 grand entrance. The reception playlist is for dinner; the dance songs are for the dance floor after the cake is cut. Both play on Juniper's speaker.</p>
+    <p class="confirm"><b>Reminder:</b> Maya and Theo bring the tablet.</p>
+    <ul class="links">
+      <li><a class="music" href="https://music.apple.com/" target="_blank" rel="noopener"><svg class="mi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span>Reception playlist</span><small>Playlist</small></a></li>
+      <li><a class="music" href="https://music.apple.com/" target="_blank" rel="noopener"><svg class="mi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span>Dance songs</span><small>Playlist</small></a></li>
+    </ul>
+  </article>
+
+  <article class="set note" id="website">
+    <header><div><h3>Note: our website</h3><p class="when">Story, timeline, accommodation, registry, photos and FAQ for guests.</p></div></header>
+    <a class="site-art" href="https://example.com" target="_blank" rel="noopener">
+      <img src="site-lodge.webp" alt="Drawing of the Juniper Lodge Big House" width="1500" height="712">
+      <span>example.com</span>
+    </a>
+  </article>
+
+  <article class="set note" id="playlists">
+    <header><div><h3>Note: playlists</h3></div></header>
+    <ul class="links">
+      <li><a class="music" href="https://music.apple.com/" target="_blank" rel="noopener"><svg class="mi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span>Reception playlist</span><small>Playlist</small></a></li>
+      <li><a class="music" href="https://music.apple.com/" target="_blank" rel="noopener"><svg class="mi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span>Dance songs</span><small>Playlist</small></a></li>
+    </ul>
+  </article>
+</section>
+
+<section class="page" id="guests" role="tabpanel" aria-labelledby="tab-guests" hidden>
+  <div class="tiles"><div class="tile"><b>22</b><span>Guests</span><small>10 parties</small></div><div class="tile"><b>28</b><span>Dinner plates</span><small>22 guests + 6 vendors</small></div></div>
+  <div class="boxbar"><input type="search" id="guestfind" placeholder="Find a guest or a cabin" aria-label="Find a guest or a cabin"></div>
+  <div class="vendors">
+    <div class="vendor guestcard" id="guest-maya"><div class="vhead"><b>Maya Hale</b><span>The bride</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-main">Big House, bottom floor</a></span></li><li><span class="k">Maya<br>Hale</span><span><b class="role">Bride</b></span></li></ul></div>
+    <div class="vendor guestcard" id="guest-theo"><div class="vhead"><b>Theo Hale and Biscuit</b><span>The groom</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-r1">Creek cabin 1</a></span></li><li><span class="k">Theo<br>Hale</span><span><b class="role">Groom</b></span></li><li><span class="k">Biscuit</span><span><b class="role">Dog</b> · walks with Theo · handed off to Sam at the ceremony</span></li></ul></div>
+    <div class="vendor guestcard" id="guest-parents"><div class="vhead"><b>Rosa, Luis and Diego Ortega</b><span>Maya's family</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-main">Big House, top floor</a></span></li><li><span class="k">Rosa<br>Ortega</span><span><b class="role">Maya's mom</b> · walks Maya down the aisle · front row</span></li><li><span class="k">Luis<br>Ortega</span><span><b class="role">Maya's dad</b> · walks Maya down the aisle · father-daughter dance · front row</span></li><li><span class="k">Diego<br>Ortega</span><span><b class="role">Maya's younger brother</b> · witness · front row · takes flowers to Pine Hall at cleanup</span></li></ul></div>
+    <div class="vendor guestcard" id="guest-priya"><div class="vhead"><b>Priya Shah and Kenji Mori</b><span>Maya's maid of honor</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-main">Big House</a></span></li><li><span class="k">Priya<br>Shah</span><span><b class="role">Maid of honor</b> · Maya's friend · walks with Sam · speech 4:50pm · warms pastries 6:00pm · sleeps on the bottom floor</span></li><li><span class="k">Kenji<br>Mori</span><span><b class="role">Priya's boyfriend</b> · sleeps in a twin bed</span></li></ul></div>
+    <div class="vendor guestcard" id="guest-owen"><div class="vhead"><b>Owen Reyes and Leila Amini</b><span>Theo's best man</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-r2">Creek cabin 2</a></span></li><li><span class="k">Owen<br>Reyes</span><span><b class="role">Best man</b> · Theo's college roommate · Sam's brother · walks with Clara · wedding party photos 2:00pm</span></li><li><span class="k">Leila<br>Amini</span><span><b class="role">Owen's girlfriend</b></span></li></ul></div>
+    <div class="vendor guestcard" id="guest-sam"><div class="vhead"><b>Sam Reyes and Eli Brooks</b><span>Theo's best man</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-r3">Creek cabin 3</a></span></li><li><span class="k">Sam<br>Reyes</span><span><b class="role">Best man</b> · Theo's college friend · Owen's brother · walks with Priya · speech 4:50pm · takes Biscuit at the ceremony</span></li><li><span class="k">Eli<br>Brooks</span><span><b class="role">Sam's husband</b></span></li></ul></div>
+    <div class="vendor guestcard" id="guest-clara"><div class="vhead"><b>Clara and James Whitman</b><span>Maya's coworker and bridesmaid</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-r4">Creek cabin 4, pull-out</a></span></li><li><span class="k">Clara<br>Whitman</span><span><b class="role">Bridesmaid</b> · Maya's coworker · walks with Owen · witness · brings the croquet set</span></li><li><span class="k">James<br>Whitman</span><span><b class="role">Clara's husband</b> · front row</span></li></ul></div>
+    <div class="vendor guestcard" id="guest-joan"><div class="vhead"><b>Joan Hale</b><span>Theo's godmother</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-r4">Creek cabin 4, king bed</a></span></li><li><span class="k">Joan<br>Hale</span><span><b class="role">Theo's godmother</b> · Clara's neighbor · front row</span></li></ul></div>
+    <div class="vendor guestcard" id="guest-peter"><div class="vhead"><b>Peter and Anne Reyes</b><span>Theo's family friends</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-main">Big House, top floor</a></span></li><li><span class="k">Peter<br>Reyes</span><span><b class="role">Father of Sam and Owen</b></span></li><li><span class="k">Anne<br>Reyes</span><span><b class="role">Mother of Sam and Owen</b></span></li></ul></div>
+    <div class="vendor guestcard" id="guest-milo"><div class="vhead"><b>Milo Navarro and Jade Lind</b><span>Theo's neighbor</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-family">Orchard Cabin, bottom floor</a></span></li><li><span class="k">Milo<br>Navarro</span><span><b class="role">Theo's neighbor</b> · Nora's housemate</span></li><li><span class="k">Jade<br>Lind</span><span><b class="role">Milo's girlfriend</b></span></li></ul></div>
+    <div class="vendor guestcard" id="guest-nora"><div class="vhead"><b>Nora Navarro and Finn Carver</b><span>Theo's neighbor</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-family">Orchard Cabin, loft</a></span></li><li><span class="k">Nora<br>Navarro</span><span><b class="role">Theo's neighbor</b> · lives next door to Milo</span></li><li><span class="k">Finn<br>Carver</span><span><b class="role">Nora's boyfriend</b></span></li></ul></div>
+    <div class="vendor guestcard" id="guest-iris"><div class="vhead"><b>Iris and Ezra Navarro-Pike</b><span>Theo's neighbor</span></div><ul class="vcontact"><li><span class="k">Stays in</span><span><a href="#cabin-family">Orchard Cabin, loft</a></span></li><li><span class="k">Iris<br>Navarro-Pike</span><span><b class="role">Theo's neighbor</b> · lives upstairs from Milo</span></li><li><span class="k">Ezra<br>Navarro-Pike</span><span><b class="role">Iris's husband</b></span></li></ul></div>
+  </div>
+  <p class="lede" id="guestnone" hidden>No one matches.</p>
+</section>
+
+<section class="page" id="vendors" role="tabpanel" aria-labelledby="tab-vendors" hidden>
+  <div class="vendors">
+    <div class="vendor" id="vendor-planner"><div class="vhead"><b>Thistle Day Planning</b><span>Day-of coordinator</span></div><ul class="vcontact"><li><span class="k">Brooke Ellis</span><span><a href="tel:+19705550100">(970) 555-0100</a></span></li><li><span class="k">Email</span><span><a href="mailto:planner@example.com">planner@example.com</a></span></li><li><span class="k">Website</span><span><a href="http://example.com" target="_blank" rel="noopener">example.com</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Day-of assistants: Mia Price and Cole Ellis.</p></div>
+    <div class="vendor" id="vendor-venue"><div class="vhead"><b>Juniper Lodge</b><span>Venue</span></div><ul class="vcontact"><li><span class="k">Dana</span><span><a href="tel:+19705550101">(970) 555-0101</a></span></li><li><span class="k">Grant Ober</span><span><a href="tel:+19705550102">(970) 555-0102</a></span></li><li><span class="k">Email</span><span><a href="mailto:venue@example.com">venue@example.com</a></span></li><li><span class="k">Address</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=1200%20Juniper%20Hollow%20Road%2C%20Cedar%20Hollow%2C%20CO" target="_blank" rel="noopener">1200 Juniper Hollow Road, Cedar Hollow, CO</a></span></li><li><span class="k">Website</span><span><a href="https://www.example.com" target="_blank" rel="noopener">example.com</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Dana is the venue contact on Brooke's timeline.</p></div>
+    <div class="vendor" id="vendor-photo"><div class="vhead"><b>Wren Studio Photography</b><span>Photographer</span></div><ul class="vcontact"><li><span class="k">Wren Callow</span><span><a href="tel:+19705550103">(970) 555-0103</a></span></li><li><span class="k">Email</span><span><a href="mailto:photo@example.com">photo@example.com</a></span></li><li><span class="k">Website</span><span><a href="https://www.example.com/" target="_blank" rel="noopener">example.com</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Arrives 11:30am, leaves 8:00pm.</p></div>
+    <div class="vendor" id="vendor-video"><div class="vhead"><b>REEL (Reel and Candor)</b><span>Videographer</span></div><ul class="vcontact"><li><span class="k">Jordan</span><span><a href="tel:+19705550104">(970) 555-0104</a></span></li><li><span class="k">Email</span><span><a href="mailto:video@example.com">video@example.com</a></span></li></ul><p class="vnote">Arrives 1:00pm, 6 hours of coverage, leaves 7:00pm.</p></div>
+    <div class="vendor" id="vendor-strings"><div class="vhead"><b>Guitar and flute</b><span>Ceremony and cocktail hour</span></div><ul class="vcontact"><li><span class="k">Mateo Cruz</span><span><a href="tel:+19705550105">(970) 555-0105</a></span></li><li><span class="k">Email</span><span><a href="mailto:strings@example.com">music@example.com</a></span></li><li><span class="k">Booked via</span><span>Sofia Marin</span></li></ul><p class="vnote">Arrive 2:00pm. Need the shade umbrella, an extension cord, and the standing fan while they play.</p></div>
+    <div class="vendor" id="vendor-officiant"><div class="vhead"><b>Ruth Calder</b><span>Officiant</span></div><ul class="vcontact"><li><span class="k">Ruth Calder</span><span><a href="tel:+19705550106">(970) 555-0106</a></span></li><li><span class="k">Email</span><span><a href="mailto:officiant@example.com">officiant@example.com</a></span></li></ul></div>
+    <div class="vendor" id="vendor-hair"><div class="vhead"><b>Tessa Lane</b><span>Hair</span></div><ul class="vcontact"><li><span class="k">Tessa Lane</span><span><a href="tel:+19705550107">(970) 555-0107</a></span></li><li><span class="k">Email</span><span><a href="mailto:hair@example.com">hair@example.com</a></span></li><li><span class="k">Website</span><span><a href="https://www.example.com/" target="_blank" rel="noopener">example.com</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Arrives 7:45am at Pine Hall.</p></div>
+    <div class="vendor" id="vendor-makeup"><div class="vhead"><b>Gia Moreno</b><span>Makeup</span></div><ul class="vcontact"><li><span class="k">Gia Moreno</span><span><a href="tel:+19705550108">(970) 555-0108</a></span></li><li><span class="k">Email</span><span><a href="mailto:makeup@example.com">makeup@example.com</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Arrives 9:00am at Pine Hall.</p></div>
+    <div class="vendor" id="vendor-catering"><div class="vhead"><b>Olive Table Kitchen</b><span>Dinner catering</span></div><ul class="vcontact"><li><span class="k">Hank Doyle</span><span><a href="tel:+19705550109">(970) 555-0109</a></span></li><li><span class="k">Email</span><span><a href="mailto:catering@example.com">catering@example.com</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Sets up at 4:00pm next to the gazebo. No drinks or appetizers.</p></div>
+    <div class="vendor" id="vendor-desserts"><div class="vhead"><b>Sugarline Desserts</b><span>Sweets table</span></div><ul class="vcontact"><li><span class="k">Kim</span><span><a href="mailto:desserts@example.com">desserts@example.com</a></span></li><li><span class="k">Pickup</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=250%20Alder%20St%2C%20Fairview%2C%20CO" target="_blank" rel="noopener">250 Alder St, Fairview, CO</a></span></li><li><span class="k">Instagram</span><span><a href="https://www.instagram.com/example/" target="_blank" rel="noopener">@example</a></span></li></ul><p class="vnote">Sweets are picked up at the bakery, not delivered.</p></div>
+    <div class="vendor" id="vendor-cake"><div class="vhead"><b>Fernhill Bakery</b><span>Cake</span></div><ul class="vcontact"><li><span class="k">Lena Voss</span><span><a href="tel:+19705550110">(970) 555-0110</a></span></li></ul></div>
+    <div class="vendor" id="vendor-dinner"><div class="vhead"><b>Poppy Lane Pizza</b><span>Welcome dinner, Friday</span></div><ul class="vcontact"><li><span class="k">Phone</span><span><a href="tel:+19705550111">(970) 555-0111</a></span></li><li><span class="k">Pickup</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=400%20Main%20St%2C%20Springfield%2C%20CO" target="_blank" rel="noopener">400 Main St, Springfield, CO</a></span></li><li><span class="k">Website</span><span><a href="https://example.com" target="_blank" rel="noopener">example.com</a></span></li></ul><p class="vnote">Neighborhood pizza place, about $15&ndash;25 per person. Closes 10:30pm.</p></div>
+    <div class="vendor" id="vendor-rentals"><div class="vhead"><b>Meadowlark Event Rentals</b><span>Shade tent and chairs</span></div><ul class="vcontact"><li><span class="k">Website</span><span><a href="https://example.com" target="_blank" rel="noopener">example.com</a></span></li><li><span class="k">Based in</span><span>Millbrook, CO</span></li></ul><p class="vnote">Booking not confirmed yet. Drops off Friday morning, picks up Sunday after checkout, done by 5:00pm.</p></div>
+  </div>
+</section>
+
+<section class="page xp" id="costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
+  <h2>Costs</h2>
+  <div id="w-err" hidden class="errbar"></div>
+  <div id="w-numbers"><div class="skel">Loading</div></div>
+  <div class="tcard">
+  <p class="tcap">Transactions</p>
+  <div class="bbar">
+    <input type="search" id="w-q" placeholder="Search name, amount or group" aria-label="Search" autocomplete="off">
+    <div class="picks">
+      <select id="w-sort" aria-label="Sort">
+        <option value="new" selected>Newest first</option><option value="old">Oldest first</option>
+        <option value="hi">High to low</option><option value="lo">Low to high</option>
+      </select>
+    </div>
+  </div>
+  <div class="tdiv"></div>
+  <div class="tcaprow"><p class="tcap" id="w-barcap">Spend by group</p><button type="button" class="tback" id="w-back" hidden>&#8249; All groups</button></div>
+  <div id="w-bars"></div>
+  <button type="button" class="txbtn" id="w-txbtn" aria-expanded="false" aria-controls="w-txlist">Show transactions<span class="txchev" aria-hidden="true"></span></button>
+  <div id="w-txlist" hidden></div>
+  </div>
+  <div id="w-promwrap" hidden>
+    <p class="eyebrow" style="margin-top:26px;margin-bottom:8px">Promises</p>
+    <div id="w-promises"><div class="skel">Loading</div></div>
+  </div>
+</section>
+
+<footer>Ask Maya or Theo if something here looks out of date.</footer>
+<div class="band" role="presentation"></div>
+</div>
+
+<script>
+(function(){
+  var nav = document.querySelector('nav.tabs');
+  var lists = Array.prototype.slice.call(document.querySelectorAll('[role="tablist"]'));
+  /* select one tab in its list and show only its panel */
+  function pick(list, id){
+    list.querySelectorAll('[role="tab"]').forEach(function(t){
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  /* any id in the hash works: a page (maps), a day (saturday) or a part of a page (dinner);
+     every tab panel around it gets selected on the way up */
+  function show(target, scroll){
+    var el = target && document.getElementById(target);
+    if (!el || !el.closest('.page')) el = document.getElementById(nav.querySelector('[role="tab"]').getAttribute('aria-controls'));
+    var inner = el.classList.contains('page') || el.getAttribute('role') === 'tabpanel' ? null : el;
+    for (var p = el; p; p = p.parentElement) {
+      if (p.getAttribute && p.getAttribute('role') === 'tabpanel') {
+        var tab = document.querySelector('[role="tab"][aria-controls="' + p.id + '"]');
+        if (tab) pick(tab.closest('[role="tablist"]'), p.id);
+      }
+    }
+    if (inner) inner.scrollIntoView();
+    else if (scroll) window.scrollTo(0, nav.previousElementSibling.getBoundingClientRect().bottom + window.scrollY);
+  }
+  lists.forEach(function(list){
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){
+        var id = t.getAttribute('aria-controls');
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+        show(id, true);
+      });
+      t.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        n.focus(); n.click();
+      });
+    });
+  });
+  show(location.hash.slice(1), false);
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
+})();
+</script>
+<script>
+/* both map popups open in the middle of the part of the map on screen, so they never run off the edge */
+function centerPop(map, pop){
+  var r = map.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+  var mid = (Math.max(r.top, 0) + Math.min(r.bottom, vh)) / 2 - r.top;
+  var top = Math.min(Math.max(mid - pop.offsetHeight / 2, 4), Math.max(r.height - pop.offsetHeight - 4, 4));
+  pop.style.left = '50%'; pop.style.bottom = ''; pop.style.top = top + 'px';
+}
+</script>
+<script>
+(function(){
+  var map = document.querySelector('.lodgemap'); if (!map) return;
+  var pop = document.getElementById('mpop');
+  var pins = Array.prototype.slice.call(map.querySelectorAll('.pin'));
+  var boxes = Array.prototype.slice.call(map.querySelectorAll('.mbox'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cabin[data-cabin]'));
+  var pinned = null;
+  function find(list, key){ return list.filter(function(el){ return el.dataset.cabin === key; })[0]; }
+  function showPop(key){
+    if (!key) { pop.hidden = true; return; }
+    var pin = find(pins, key), card = find(cards, key);
+    pop.textContent = '';
+    var title = document.createElement('b'); title.textContent = card.querySelector('h4').firstChild.textContent.trim(); pop.appendChild(title);
+    card.querySelectorAll('.bed').forEach(function(b){
+      var row = document.createElement('div'); row.className = 'row';
+      var a = document.createElement('span'); a.textContent = b.querySelector('.t').textContent;
+      var c = document.createElement('span'); c.textContent = b.lastElementChild.textContent;
+      row.appendChild(a); row.appendChild(c); pop.appendChild(row);
+    });
+    pop.hidden = false;
+    centerPop(map, pop);
+  }
+  function mark(key){
+    pins.forEach(function(p){ p.setAttribute('aria-pressed', p.dataset.cabin === key ? 'true' : 'false'); });
+    cards.forEach(function(c){ var on = c.dataset.cabin === key; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function box(key){ boxes.forEach(function(b){ b.classList.toggle('show', b.dataset.cabin === key); }); }
+  // hover previews; leaving goes back to whatever was tapped
+  function preview(key){ mark(key); showPop(key); box(key); }
+  function restore(){ mark(pinned); showPop(pinned); box(pinned); }
+  function pin(key){ pinned = (pinned === key) ? null : key; restore(); }
+  // a pop-up opens only on a click and stays until a click outside it
+  pins.forEach(function(p){
+    p.addEventListener('click', function(e){ e.stopPropagation(); pin(p.dataset.cabin); });
+  });
+  document.addEventListener('click', function(e){
+    if (pinned && !pop.contains(e.target) && !e.target.closest('.cabin')) { pinned = null; restore(); }
+  });
+  cards.forEach(function(c){
+    c.addEventListener('mouseenter', function(){ box(c.dataset.cabin); mark(c.dataset.cabin); });
+    c.addEventListener('mouseleave', function(){ box(pinned); mark(pinned); });
+    c.addEventListener('click', function(){ pin(c.dataset.cabin); });
+    c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(c.dataset.cabin); } });
+  });
+  map.addEventListener('click', function(e){ if (e.target === map || e.target.tagName === 'IMG') { pinned = null; restore(); } });
+})();
+</script>
+<script>
+(function(){
+  var map = document.querySelector('.setupmap'); if (!map) return;
+  var pop = document.getElementById('spop');
+  var pins = Array.prototype.slice.call(map.querySelectorAll('.spin, .sdot'));
+  var pinned = null;
+  function show(key){
+    pins.forEach(function(p){ p.setAttribute('aria-pressed', p.dataset.spot === key ? 'true' : 'false'); });
+    if (!key) { pop.hidden = true; return; }
+    var pin = pins.filter(function(p){ return p.dataset.spot === key; })[0];
+    var tpl = document.querySelector('template[data-spot="' + key + '"]');
+    pop.textContent = ''; pop.appendChild(tpl.content.cloneNode(true));
+    pop.hidden = false;
+    centerPop(map, pop);
+  }
+  pins.forEach(function(p){
+    p.addEventListener('click', function(e){ e.stopPropagation(); pinned = (pinned === p.dataset.spot) ? null : p.dataset.spot; show(pinned); });
+  });
+  document.addEventListener('click', function(e){
+    if (pinned && !pop.contains(e.target)) { pinned = null; show(null); }
+  });
+  map.addEventListener('click', function(e){ if (e.target === map || e.target.tagName === 'IMG') { pinned = null; show(null); } });
+})();
+</script>
+
+<dialog class="lb" id="lb" aria-label="Photo"><button type="button" aria-label="Close">&times;</button><img alt=""><p></p></dialog>
+<script>
+(function(){
+  /* tap a box photo to see it larger */
+  var d = document.getElementById('lb'); if (!d || !d.showModal) return;
+  var img = d.querySelector('img'), cap = d.querySelector('p');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.shots a'); if (!a) return;
+    e.preventDefault();
+    var t = a.querySelector('img');
+    img.src = a.getAttribute('href'); img.alt = t ? t.alt : '';
+    cap.textContent = t ? t.alt : '';
+    d.showModal();
+  });
+  d.addEventListener('click', function(){ d.close(); });
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'juniper-boxes-v2', done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function wire(groups, sel, prefix, countEl, resetBtn){
+    if (!groups.length || !countEl || !resetBtn) return;
+    var all = [], armed = null;
+    groups.forEach(function(g, gi){
+      var gid = g.id || (prefix + gi);
+      Array.prototype.forEach.call(g.querySelectorAll(sel), function(li, i){
+        li.dataset.key = gid + ':' + i; li.setAttribute('role', 'checkbox'); li.tabIndex = 0; all.push(li);
+      });
+    });
+    function paint(){
+      var n = 0, full = 0;
+      all.forEach(function(li){ var on = !!done[li.dataset.key]; li.classList.toggle('done', on); li.setAttribute('aria-checked', on ? 'true' : 'false'); if (on) n++; });
+      groups.forEach(function(g){
+        var lis = g.querySelectorAll(sel), every = lis.length > 0;
+        Array.prototype.forEach.call(lis, function(li){ if (!done[li.dataset.key]) every = false; });
+        g.classList.toggle('alldone', every); if (every) full++;
+      });
+      countEl.textContent = n + ' of ' + all.length + ' tasks, ' + full + ' of ' + groups.length + ' done';
+    }
+    function flip(li){ var k = li.dataset.key; if (done[k]) delete done[k]; else done[k] = 1; save(); paint(); }
+    all.forEach(function(li){
+      li.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a')) return; flip(li); });
+      li.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(li); } });
+    });
+    function disarm(){ clearTimeout(armed); armed = null; resetBtn.classList.remove('sure'); resetBtn.textContent = 'Reset all'; }
+    resetBtn.addEventListener('click', function(){
+      if (armed) { all.forEach(function(li){ delete done[li.dataset.key]; }); save(); paint(); disarm(); return; }
+      resetBtn.classList.add('sure'); resetBtn.textContent = 'Tap again to uncheck everything';
+      armed = setTimeout(disarm, 4000);
+    });
+    paint();
+  }
+  wire(Array.prototype.slice.call(document.querySelectorAll('#boxes .set[id^="box-"]')), 'ul.items > li', 'box', document.getElementById('boxcount'), document.getElementById('boxreset'));
+  wire(Array.prototype.slice.call(document.querySelectorAll('#timeline .xi.xcue')), 'ul > li', 'xpc', document.getElementById('xpcount'), document.getElementById('xpreset'));
+})();
+</script>
+<script>
+(function(){
+  /* guest finder */
+  var f = document.getElementById('guestfind');
+  if (f) f.addEventListener('input', function(){
+    var q = f.value.trim().toLowerCase(), any = false;
+    document.querySelectorAll('#guests .guestcard').forEach(function(c){
+      var m = !q || c.textContent.toLowerCase().indexOf(q) > -1; c.hidden = !m; if (m) any = true;
+    });
+    document.getElementById('guestnone').hidden = any;
+  });
+  /* save as PDF: show every tab, open the print dialog, then put the page back */
+  var pb = document.getElementById('printall');
+  if (pb) pb.addEventListener('click', function(){
+    var els = Array.prototype.slice.call(document.querySelectorAll('.page:not(#costs), .day')), was = els.map(function(el){ return el.hidden; });
+    els.forEach(function(el){ el.hidden = false; });
+    document.body.classList.add('print-all');
+    function back(){ document.body.classList.remove('print-all'); els.forEach(function(el, i){ el.hidden = was[i]; }); window.removeEventListener('afterprint', back); }
+    window.addEventListener('afterprint', back);
+    try { window.print(); } catch (e) { back(); }
+  });
+  /* now and next, from the phone clock in venue time, on the three event days only */
+  var DAYS = { friday: 18, saturday: 19, sunday: 20 };
+  function venueTime(){
+    var d = window.__fakeNow ? new Date(window.__fakeNow) : new Date(), o = {};
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(d).forEach(function(x){ o[x.type] = parseInt(x.value, 10); });
+      return { y: o.year, m: o.month, d: o.day, min: (o.hour % 24) * 60 + o.minute };
+    } catch (e) { return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+  var first = true;
+  function tick(){
+    var t = venueTime(), today = null;
+    if (t.y === 2026 && t.m === 9) Object.keys(DAYS).forEach(function(k){ if (DAYS[k] === t.d) today = k; });
+    document.querySelectorAll('.xpt tr.now, .xpt tr.next').forEach(function(tr){ tr.classList.remove('now', 'next'); });
+    if (!today) return;
+    /* the half hour now, and the next row with something starting */
+    var xcur = null, xnext = null;
+    document.querySelectorAll('#' + today + ' tbody tr[data-min]').forEach(function(tr){
+      var mi = parseInt(tr.dataset.min, 10);
+      if (mi <= t.min) { xcur = tr; xnext = null; } else if (!xnext && !tr.classList.contains('empty')) { xnext = tr; }
+    });
+    if (xcur) xcur.classList.add('now'); if (xnext) xnext.classList.add('next');
+    if (first) {
+      first = false;
+      if (!location.hash) {
+        var tab = document.getElementById('tab-' + today); if (tab) tab.click();
+        var cur = document.querySelector('#' + today + ' tr.now');
+        if (cur && !cur.closest('[hidden]')) cur.scrollIntoView({ block: 'center' });
+      }
+    }
+  }
+  window.__tick = tick;
+  tick(); setInterval(tick, 60000);
+})();
+</script>
+<script>
+/* Costs: every wedding row, out and in, read from costs-data.json when the tab opens and again
+   when the app comes back to the front with it open. Paid and received rows are the bank's;
+   due rows are bills not yet paid; anything else off the bank is flagged to be checked. */
+(function(){
+const sec = document.getElementById("costs");
+const $ = (id) => document.getElementById("w-" + id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const money = (n) => n == null ? "-" : "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+const moneySigned = (n) => (Number(n) < 0 ? "−" : "+") + money(Math.abs(Number(n)));
+const money0 = (n) => n == null ? "-" : "$" + Math.round(Number(n)).toLocaleString("en-US");
+
+let allTx = [], txGroups = [], filter = "all", group = "", vendor = "", txOpen = false, promCount = 0;
+const openSets = new Set(), openCats = new Set();
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* committed is everything going out, paid or due */
+const inFilter = (t, f) => f === "all" || t.status === f || (f === "committed" && (t.status === "paid" || t.status === "due"));
+
+/* four of the five boxes filter the list: tap one to list its rows, tap it again to list everything */
+function renderNumbers(d){
+  const m = d.money || {};
+  const gifts = Number(m.received || 0);
+  const net = gifts - Number(m.committed || 0);
+  const box = (f, k, v, cls) =>
+    '<button class="btot ' + (cls || "") + '" type="button" data-f="' + f + '" aria-pressed="' + (filter === f) + '">' +
+      '<span>' + k + '</span><b>' + v + '</b></button>';
+  $("numbers").innerHTML =
+    '<div class="btots">' +
+      box("paid", "Paid", money0(m.paid)) +
+      box("due", "Due", money0(m.due), "due") +
+      box("committed", "Committed", money0(m.committed)) +
+      box("received", "Income", money0(gifts), "in") +
+      '<div class="btot net"><span>Account change</span><b>' + (net < 0 ? "−" : "+") + money0(Math.abs(net)) + '</b></div>' +
+    '</div>';
+  $("numbers").querySelectorAll("button.btot").forEach(b =>
+    b.addEventListener("click", () => {
+      filter = filter === b.dataset.f ? "all" : b.dataset.f;
+      $("numbers").querySelectorAll("button.btot").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === filter)));
+      paintTx();
+    }));
+}
+
+/* a foreign-currency gift shows its own amount with the dollar value underneath */
+function inAmount(t){
+  if (!t.currency || t.currency === "USD" || t.amount_original == null) return "+" + money(t.amount);
+  const orig = Number(t.amount_original).toLocaleString("en-US", {maximumFractionDigits: 2});
+  return "+" + orig + " " + esc(t.currency) +
+    '<span class="vr" style="display:block;text-align:right">(' + money(t.amount) + ')</span>';
+}
+
+/* Promises: money promised but not yet in the bank. When costs-data.json names the giver in
+   `promised_by`, received Contributions rows with that name in the label come off the total. */
+function renderPromises(d){
+  const g = (d.tx_groups || []).find(x => x.name === "Contributions");
+  const items = g ? (d.money_promised || []).filter(r => r.group_id === g.id) : [];
+  const who = String(d.promised_by || "").trim();
+  const paidRows = g && who ? (d.transactions || []).filter(t => t.status === "received" && t.group_id === g.id && String(t.label || "").toLowerCase().includes(who.toLowerCase())) : [];
+  const sum = (list) => list.reduce((s, r) => s + Number(r.amount || 0), 0);
+  const promised = sum(items.filter(r => !r.is_estimate));
+  const paid = sum(paidRows);
+  const left = Math.max(0, promised - paid);
+  const row = (label, sub, amt, tag) =>
+    '<div class="vrow"><div><span class="vn">' + esc(label) + '</span>' +
+    (sub ? '<span class="vr" style="display:block">' + sub + '</span>' : "") + '</div>' +
+    '<span class="lamt" style="text-align:right">' + amt + (tag ? '<span class="vr" style="display:block">' + tag + '</span>' : "") + '</span></div>';
+  const total = (label, amt, cls) =>
+    '<div class="vrow"><span class="vn">' + label + '</span><span class="gamt ' + (cls || "") + '">' + amt + '</span></div>';
+  $("promises").innerHTML = items.length
+    ? '<div class="vendorlist" style="margin-top:0">' + items.map(r =>
+        row(r.label, [r.vendor, r.date_label, r.covers_group_id ? "from Money" : "", r.details].filter(Boolean).map(esc).join(" · "),
+            money(r.amount), r.is_estimate ? "estimate · not counted" : "")
+      ).join("") + '</div>' +
+      '<div class="vendorlist totals">' +
+        total(who ? esc(who) + " promised" : "Promised", money(promised)) +
+        (who ? total(esc(who) + " paid", "−" + money(paid), "good") +
+               total("Still to come", money(left), left > 0 ? "warn" : "good") : "") +
+      '</div>'
+    : '<div class="skel">Nothing promised</div>';
+}
+
+function paintTx(){
+  $("promwrap").hidden = (filter !== "received" && filter !== "all") || !promCount;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dayDiff = (iso) => iso ? Math.round((new Date(iso + "T00:00:00") - today) / 86400000) : null;
+  const isLate = (t) => { const dd = dayDiff(t.due_date); return t.status === "due" && dd !== null && dd < 0; };
+  const offBank = (t) => !t.in_bank && t.status !== "due";
+  const stateOf = (t) => t.status === "paid" || t.status === "received" ? t.status : isLate(t) ? "late" : "due";
+  const whenText = (t) => {
+    const dd = dayDiff(t.due_date);
+    let s = t.date_label ? esc(t.date_label) : "";
+    if (t.status === "due" && dd !== null) s += (s ? " · " : "") + (dd < 0 ? Math.abs(dd) + "d overdue" : "in " + dd + "d");
+    return s;
+  };
+  const gname = (id) => (txGroups.find(g => g.id === id) || {}).name || "No group";
+  /* money in counts up, money out counts down; a refund is a paid row with a negative amount */
+  const signed = (t) => t.status === "received" ? Number(t.amount || 0) : -Number(t.amount || 0);
+
+  /* The list is always grouped: group, then vendor (the part before ": ", or a `set` named in
+     costs-data.json), then each transaction. The bars filter it: a group bar shows that group's
+     vendors, a vendor bar narrows to that vendor. The sort orders bars and rows alike. */
+  const PART = /\s*\((\d+)\/(\d+)\)\s*$/;
+  const partNum = (t) => { const m = PART.exec(t.label || ""); return m ? Number(m[1]) : 0; };
+  const vendorOf = (t) => { if (t.set) return t.set; const l = (t.label || "").replace(PART, "").trim(); return l.includes(": ") ? l.slice(0, l.indexOf(": ")) : l; };
+  const dAsc = (a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999") || a.id - b.id;
+  const mode = $("sort").value;
+  const find = $("q").value.trim().toLowerCase();
+  const hay = (t) => [t.label, vendorOf(t), gname(t.group_id), t.date_label, t.due_date, t.details, Math.abs(Number(t.amount || 0)).toFixed(2)].join(" ").toLowerCase();
+  const base = allTx.filter(t => inFilter(t, filter) && (!find || hay(t).includes(find)));
+
+  /* order: size of the net (high or low), or the latest / earliest date */
+  const order = (list, net, last, first) => list.sort(
+    mode === "lo" ? (a, b) => Math.abs(net(a)) - Math.abs(net(b))
+    : mode === "new" ? (a, b) => last(b).localeCompare(last(a))
+    : mode === "old" ? (a, b) => first(a).localeCompare(first(b))
+    : (a, b) => Math.abs(net(b)) - Math.abs(net(a)));
+  const fold = (rows, keyOf) => {
+    const m = new Map();
+    rows.forEach(t => { const k = keyOf(t); if (!m.has(k)) m.set(k, {key: k, rows: [], net: 0}); const o = m.get(k); o.rows.push(t); o.net += signed(t); });
+    return [...m.values()].map(o => Object.assign(o, {
+      last: o.rows.reduce((d, t) => (t.due_date || "") > d ? t.due_date : d, ""),
+      first: o.rows.reduce((d, t) => (t.due_date || "9999") < d ? t.due_date : d, "9999")}));
+  };
+  const onNet = (o) => o.net, onLast = (o) => o.last, onFirst = (o) => o.first;
+
+  /* the groups that hold rows, and the vendors in the chosen group */
+  const cats = order(fold(base, t => t.group_id), onNet, onLast, onFirst);
+  if (group && !cats.some(c => String(c.key) === group)) group = "";
+  const inGroup = base.filter(t => !group || String(t.group_id) === group);
+  const vends = order(fold(inGroup, vendorOf), onNet, onLast, onFirst);
+  if (vendor && !vends.some(v => v.key === vendor)) vendor = "";
+
+  const shown = inGroup.filter(t => !vendor || vendorOf(t) === vendor);
+
+  /* bars: spend per group (or per vendor once a group is picked), in the chosen sort order,
+     then income under a dashed line; tapping a bar filters to it */
+  const items = group ? vends : cats;
+  const attr = group ? "data-v" : "data-g";
+  const label = (o) => group ? o.key : gname(o.key);
+  const scale = Math.max(1, ...items.map(o => Math.abs(o.net)));
+  const bar = (o) => {
+    const isIn = o.net > 0, on = group ? o.key === vendor : false;
+    return '<button type="button" class="tbar' + (isIn ? " in" : "") + (on ? " on" : "") + '" ' + attr + '="' + esc(o.key) + '">' +
+      '<span class="tbn">' + esc(label(o)) + '</span>' +
+      '<span class="tbt"><i style="width:' + Math.max(2, Math.abs(o.net) / scale * 100).toFixed(1) + '%"></i></span>' +
+      '<b>' + (isIn ? "+" : "") + money0(Math.abs(o.net)) + '</b></button>';
+  };
+  const outs = items.filter(o => o.net <= 0), ins = items.filter(o => o.net > 0);
+  $("barcap").textContent = group ? gname(Number(group)) : "Spend by group";
+  $("back").hidden = !group;
+  $("bars").innerHTML = outs.map(bar).join("") + (outs.length && ins.length ? '<div class="tsep"></div>' : "") + ins.map(bar).join("") ||
+    '<p class="bnone">' + (find ? "Nothing matches that search." : "Nothing here.") + '</p>';
+
+  /* the transactions themselves, behind a Show button; a vendor with several rows folds into a dropdown */
+  const units = order(fold(shown, vendorOf), onNet, onLast, onFirst).map(v => {
+    if (v.rows.length === 1) return v.rows[0];
+    v.rows.sort((a, b) => dAsc(a, b) || partNum(a) - partNum(b));
+    return {_set: {key: v.key, name: v.key, net: v.net, kids: v.rows}};
+  });
+  const listOpen = txOpen || !!find;
+  $("txbtn").hidden = !shown.length;
+  $("txbtn").setAttribute("aria-expanded", listOpen);
+  $("txbtn").firstChild.textContent = (listOpen ? "Hide " : "Show ") + shown.length + (shown.length === 1 ? " transaction" : " transactions");
+  $("txlist").hidden = !listOpen;
+  const line = (t) => t._set ? setLine(t) : oneLine(t);
+  const setLine = (t) => {
+    const s = t._set, open = !!vendor || openSets.has(s.key), isIn = s.net > 0;
+    const amt = (isIn ? "+" : "−") + money(Math.abs(s.net));
+    const late = s.kids.some(isLate), due = s.kids.some(k => k.status === "due");
+    const tag = late ? '<span class="btag late">Overdue</span>' : due ? '<span class="btag">Due</span>' : "";
+    const when = s.kids.length + " payments";
+    return '<div class="brow bpar' + (open ? " open" : "") + '" data-set="' + esc(s.key) + '" role="button" tabindex="0" aria-expanded="' + open + '">' +
+        '<span class="bcar" aria-hidden="true">&#9654;</span><div class="bmain">' +
+        '<div class="bnm">' + esc(s.name) + '</div>' +
+        '<div class="bsub"><span class="bwhen">' + when + '</span>' + tag + '</div>' +
+      '</div><div class="bamt' + (isIn ? " in" : "") + '">' + amt + '</div></div>' +
+      '<div class="bkids"' + (open ? "" : " hidden") + '>' + s.kids.map(oneLine).join("") + '</div>';
+  };
+  const oneLine = (t) => {
+    const a = Number(t.amount || 0), st = stateOf(t), isIn = t.status === "received" || a < 0;
+    const amt = t.amount == null ? "-" : t.status === "received" ? inAmount(t) : (a < 0 ? "+" : "−") + money(Math.abs(a));
+    const when = [whenText(t), esc(t.gift_via), esc(t.gift_side),
+                  t.refundable ? "refundable · not in total" : "", esc(t.details)].filter(Boolean).join(" · ");
+    const tag = st === "late" ? '<span class="btag late">Overdue</span>'
+              : st === "due" ? '<span class="btag">Due</span>'
+              : offBank(t) ? '<span class="btag quiet">Not in bank</span>' : "";
+    return '<div class="brow"><div class="bmain">' +
+        '<div class="bnm">' + esc(t.label) + (t.part_total ? " (" + t.part_num + "/" + t.part_total + ")" : "") + '</div>' +
+        '<div class="bsub"><span class="bwhen">' + when + '</span>' + tag + '</div>' +
+      '</div><div class="bamt' + (isIn ? " in" : "") + '">' + amt + '</div></div>';
+  };
+
+  $("txlist").innerHTML = '<div class="bgroup">' + units.map(line).join("") + '</div>';
+}
+
+let loading = false;
+async function load(){
+  if (loading) return;
+  loading = true;
+  try {
+    const r = await fetch("costs-data.json", {cache: "no-store"});
+    if (r.status === 401) { location.reload(); return; }
+    if (!r.ok) throw new Error("status " + r.status);
+    const d = await r.json();
+    if (!d || !d.transactions) throw new Error("empty");
+    $("err").hidden = true;
+    allTx = d.transactions; txGroups = d.tx_groups || []; promCount = (d.money_promised || []).length;
+    renderNumbers(d);
+    paintTx();
+    renderPromises(d);
+  } catch (e) {
+    $("err").textContent = "Could not read the costs. Close and reopen the page.";
+    $("err").hidden = false;
+    ["numbers", "promises"].forEach(id => { if ($(id).querySelector(".skel")) $(id).innerHTML = '<div class="skel">No data</div>'; });
+  } finally {
+    loading = false;
+  }
+}
+
+$("back").addEventListener("click", () => { group = ""; vendor = ""; paintTx(); });
+$("bars").addEventListener("click", (e) => { const b = e.target.closest("[data-g],[data-v]"); if (!b) return; if (b.dataset.g != null) { group = b.dataset.g; vendor = ""; } else vendor = vendor === b.dataset.v ? "" : b.dataset.v; paintTx(); });
+$("txbtn").addEventListener("click", () => { txOpen = !txOpen; paintTx(); });
+$("sort").addEventListener("change", paintTx);
+$("q").addEventListener("input", paintTx);
+const toggleSet = (e) => {
+  const p = e.target.closest(".bpar, .bcat");
+  if (!p || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  const store = p.dataset.cat != null ? openCats : openSets, k = p.dataset.cat ?? p.dataset.set;
+  const open = p.getAttribute("aria-expanded") !== "true";
+  open ? store.add(k) : store.delete(k);
+  p.classList.toggle("open", open); p.setAttribute("aria-expanded", open);
+  p.nextElementSibling.hidden = !open;
+};
+$("txlist").addEventListener("click", toggleSet);
+$("txlist").addEventListener("keydown", toggleSet);
+new MutationObserver(() => { if (!sec.hidden) load(); }).observe(sec, {attributes: true, attributeFilter: ["hidden"]});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !sec.hidden) load(); });
+if (!sec.hidden) load();
+})();
+</script>
+</body></html>
