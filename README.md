@@ -1,12 +1,28 @@
 # Road To
 
-A public demo of the event crew sheet: timeline, maps, boxes, guests, vendors and costs for a made-up weekend wedding at a made-up lodge.
-Live at https://road-to.pages.dev. Every name, number, phone, email and photo here is dummy data.
+**A whole event weekend on one phone page: timeline, maps, packing boxes, guests, vendors and costs.**
 
-This repo is the demo, the place to try new features and fix bugs, and the template that client copies are made from.
+**Live demo: https://road-to.pages.dev** (made-up wedding, made-up lodge, dummy data)
 
-- `index.html` is the whole sheet; the images, icons and `manifest.webmanifest` sit beside it. The page text is inline in it.
-- `costs-data.json` is the Costs tab's data, fetched when the tab opens. `money_promised` fills the Promises list; `promised_by` names the giver whose received gifts come off it.
-- Images are drawn placeholders standing in for photos and maps.
-- No sign-in: the site is fully public and static.
-- Deploy: every push to `main` runs `.github/workflows/deploy.yml`, which needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. It publishes everything except `README.md` and dot files. By hand: `gh workflow run deploy.yml`.
+## Why
+
+A wedding weekend has a crew: planner, family, vendors. Each needs the same
+answers at the same moment, on a phone, without digging through chats and
+spreadsheets.
+
+## What it does
+
+- Hour-by-hour timeline and site maps.
+- Boxes with photos of what is inside and where it goes.
+- Guests, vendors and a costs tab, including promised against received gifts.
+- Installs to a phone's home screen.
+
+## How it works
+
+One static `index.html` with its images and web manifest. The costs tab loads
+`costs-data.json` when opened. GitHub Actions deploys every push to Cloudflare
+Pages. The same page serves as the template for client copies.
+
+## Tools
+
+HTML, CSS, JavaScript, GitHub Actions, Cloudflare Pages.
